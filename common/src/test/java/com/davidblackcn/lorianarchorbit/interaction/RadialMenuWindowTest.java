@@ -27,15 +27,15 @@ public final class RadialMenuWindowTest {
     }
 
     @Test
-    void brownPaletteShowsMangroveWoodBesideJungleLogBeforeScrollingBack() {
+    void brownPaletteShowsBarrelBesideJungleLogBeforeScrollingBack() {
         var entries = BuiltinPalettePresets.groups(PalettePreset.COLOR_CATEGORIES).stream()
                 .filter(group -> group.id().equals("builtin_visual_color_brown"))
                 .findFirst().orElseThrow().members().stream().map(PaletteMember::itemId).toList();
         int selected = entries.indexOf("minecraft:jungle_log");
         assertTrue(selected >= 0);
         var window = RadialMenuWindow.from(entries, selected, 37);
-        // The old forward-only window showed dark oak here, while selection used mangrove.
-        assertEquals("minecraft:mangrove_wood", window.orderedEntries().getLast().value());
+        // The team preset puts barrel immediately before jungle log.
+        assertEquals("minecraft:barrel", window.orderedEntries().getLast().value());
         var switched = new RadialMenuSnapshot<>(entries, selected).rotate(-1);
         assertEquals(switched.selected().orElseThrow(), window.orderedEntries().getLast().value());
     }

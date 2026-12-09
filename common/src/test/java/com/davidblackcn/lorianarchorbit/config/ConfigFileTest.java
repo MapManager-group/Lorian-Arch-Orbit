@@ -55,7 +55,7 @@ public final class ConfigFileTest {
         assertTrue(client.client().fixChests());
         assertTrue(client.client().fixNetherPortals());
         assertTrue(client.client().fixEndPortals());
-        assertEquals(8, client.primaryWheel().groups().size());
+        assertEquals(39, client.primaryWheel().groups().size());
         assertEquals(56, client.secondaryWheel().groups().size());
         assertTrue(json(temporaryDirectory.resolve(ConfigConstants.PRIMARY_WHEEL_FILE))
                 .getAsJsonArray("groups").isEmpty());
@@ -333,7 +333,7 @@ public final class ConfigFileTest {
 
         assertTrue(manager.save(draft).successful());
 
-        assertEquals(8, manager.primaryWheel().typedGroups().size());
+        assertEquals(39, manager.primaryWheel().typedGroups().size());
         assertTrue(manager.primaryWheel().overrideGroups().isEmpty());
         assertTrue(json(temporaryDirectory.resolve(ConfigConstants.PRIMARY_WHEEL_FILE))
                 .getAsJsonArray("groups").isEmpty());

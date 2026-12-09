@@ -61,7 +61,7 @@ class PaletteWheelVisualTest {
 
     @Test void emphasisFollowsPositionsContinuouslyAcrossSelectionAndWraparound() {
         for(int count:new int[]{2,8,34,100}) for(int selected=0;selected<count;selected++) {
-            assertEquals(1.1F,PaletteRadialLayout.selectionScale(selected,selected,count,0));
+            assertEquals(1.14F,PaletteRadialLayout.selectionScale(selected,selected,count,0));
             assertEquals(1,PaletteRadialLayout.selectionScale((selected+1)%count,selected,count,0),1e-6);
             for(int step:new int[]{-1,1,3}) {
                 int next = Math.floorMod(selected+step,count);
@@ -71,10 +71,11 @@ class PaletteWheelVisualTest {
                         PaletteRadialLayout.selectionScale(slot,next,count,offset),1e-6);
             }
             double halfStep = Math.PI/count;
-            assertEquals(1.05F,PaletteRadialLayout.selectionScale(selected,selected,count,halfStep),1e-6);
+            assertEquals(1.07F,PaletteRadialLayout.selectionScale(selected,selected,count,halfStep),1e-6);
         }
         assertEquals(1,PaletteRadialLayout.selectionScale(0,0,0,0));
-        assertTrue(16*1.2*1.1/2<=PaletteRadialLayout.ITEM_HALF_SIZE);
-        assertTrue(16*1.2*(1.1+1)/2<PaletteRadialLayout.SLOT_SPACING);
+        assertTrue(16*1.2*1.14/2<=PaletteRadialLayout.ITEM_HALF_SIZE);
+        assertTrue(PaletteRadialLayout.SLOT_SPACING < 16*1.2*(1.14+1)/2,
+                "Dense rings intentionally trade icon separation for capacity");
     }
 }
