@@ -7,6 +7,7 @@ import com.davidblackcn.lorianarchorbit.interaction.RadialAnimationState;
 import com.davidblackcn.lorianarchorbit.interaction.RadialGeometry;
 import com.davidblackcn.lorianarchorbit.interaction.RadialMenuSnapshot;
 import com.davidblackcn.lorianarchorbit.interaction.RadialMenuWindow;
+import com.davidblackcn.lorianarchorbit.interaction.RadialSlot;
 import com.davidblackcn.lorianarchorbit.interaction.PaletteRadialLayout;
 import com.davidblackcn.lorianarchorbit.interaction.RadialRotationState;
 import net.minecraft.client.Minecraft;
@@ -46,18 +47,21 @@ public final class ClientHudOverlayManager {
             RadialAnimationMode animation,
             long nowMillis
     ) {
-        showRadial(ownerId, snapshot, animation, nowMillis, false);
+        showRadial(ownerId, snapshot, animation, nowMillis, false, Component.empty());
     }
 
     public synchronized void showPaletteRadial(String ownerId, RadialMenuSnapshot<RadialHudEntry> snapshot,
-                                               RadialAnimationMode animation, long nowMillis) {
-        showRadial(ownerId, snapshot, animation, nowMillis, true);
+                                               RadialAnimationMode animation, long nowMillis,
+                                               Component tierLabel) {
+        showRadial(ownerId, snapshot, animation, nowMillis, true, tierLabel);
     }
 
     private void showRadial(String ownerId, RadialMenuSnapshot<RadialHudEntry> snapshot,
-                            RadialAnimationMode animation, long nowMillis, boolean adaptive) {
+                            RadialAnimationMode animation, long nowMillis, boolean adaptive,
+                            Component tierLabel) {
         requireOwner(ownerId);
         Objects.requireNonNull(snapshot, "snapshot");
+        Objects.requireNonNull(tierLabel, "tierLabel");
         if (snapshot.entries().isEmpty()) {
             hideRadial(ownerId);
             return;
@@ -65,7 +69,7 @@ public final class ClientHudOverlayManager {
         RadialAnimationState state = new RadialAnimationState(animation, nowMillis, ANIMATION_MILLIS);
         radial = new RadialOverlay(
                 ownerId, snapshot, state, RadialRotationState.idle(nowMillis, ROTATION_MILLIS), -1L,
-                adaptive, adaptive ? paletteLayout(snapshot).visibleCount() : snapshot.entries().size()
+                adaptive, adaptive ? paletteLayout(snapshot).visibleCount() : snapshot.entries().size(), tierLabel
         );
     }
 
@@ -73,7 +77,8 @@ public final class ClientHudOverlayManager {
         if (radial != null && radial.ownerId.equals(ownerId)) {
             radial = new RadialOverlay(
                     ownerId, Objects.requireNonNull(snapshot, "snapshot"), radial.animation,
-                    radial.rotation, radial.closingStartedAtMillis, radial.adaptive, radial.visibleCount
+                    radial.rotation, radial.closingStartedAtMillis, radial.adaptive, radial.visibleCount,
+                    radial.paletteTierLabel
             );
         }
     }
@@ -97,7 +102,8 @@ public final class ClientHudOverlayManager {
                     selectionSteps, entryCount, nowMillis, ROTATION_MILLIS
             );
             radial = new RadialOverlay(
-                    ownerId, snapshot, radial.animation, rotation, radial.closingStartedAtMillis, radial.adaptive, entryCount
+                    ownerId, snapshot, radial.animation, rotation, radial.closingStartedAtMillis, radial.adaptive,
+                    entryCount, radial.paletteTierLabel
             );
         }
     }
@@ -112,7 +118,7 @@ public final class ClientHudOverlayManager {
         if (radial != null && radial.ownerId.equals(ownerId) && radial.closingStartedAtMillis < 0) {
             radial = new RadialOverlay(
                     radial.ownerId, radial.snapshot, radial.animation, radial.rotation, nowMillis,
-                    radial.adaptive, radial.visibleCount
+                    radial.adaptive, radial.visibleCount, radial.paletteTierLabel
             );
         }
     }
@@ -135,7 +141,8 @@ public final class ClientHudOverlayManager {
                 int visible = paletteLayout(radial.snapshot).visibleCount();
                 if (visible != radial.visibleCount) {
                     radial = new RadialOverlay(radial.ownerId, radial.snapshot, radial.animation,
-                            RadialRotationState.idle(nowMillis, ROTATION_MILLIS), radial.closingStartedAtMillis, true, visible);
+                            RadialRotationState.idle(nowMillis, ROTATION_MILLIS), radial.closingStartedAtMillis,
+                            true, visible, radial.paletteTierLabel);
                 }
                 try (var ignored = PaletteRenderContext.open(graphics, paletteViewport())) {
                     renderRadial(graphics, minecraft, radial, nowMillis);
@@ -175,10 +182,15 @@ public final class ClientHudOverlayManager {
         }
         renderNumeric(graphics, minecraft, new NumericOverlay(numeric.ownerId, Component.literal(label), false, true));
         if (!radial.snapshot.entries().isEmpty()) {
+            int centerX = graphics.guiWidth() / 2;
+            int hintY = graphics.guiHeight() / 2 + 26;
             Component hint = Component.translatable("palette_editor.lorian_arch_orbit.wheel_overflow",
                     radial.snapshot.selectedIndex() + 1, radial.snapshot.entries().size());
-            graphics.centeredText(minecraft.font, hint, graphics.guiWidth() / 2,
-                    graphics.guiHeight() / 2 + 26, 0xFFBBBBBB);
+            graphics.centeredText(minecraft.font, hint, centerX, hintY, 0xFFBBBBBB);
+            if (!radial.paletteTierLabel().getString().isEmpty()) {
+                graphics.centeredText(minecraft.font, radial.paletteTierLabel(), centerX,
+                        hintY + minecraft.font.lineHeight, 0xFFBBBBBB);
+            }
         }
     }
 
@@ -227,8 +239,13 @@ public final class ClientHudOverlayManager {
                 overlay.rotation.offsetRadians(nowMillis) + (overlay.adaptive
                         ? ClientConfigRuntime.configManager().client().paletteTargetPosition().angleOffset() : 0)
         );
+        RadialSlot<RadialHudEntry> selectedSlot = null;
         for (var slot : slots) {
             if (slot.progress() * closeProgress <= 0.01) {
+                continue;
+            }
+            if (slot.selected()) {
+                selectedSlot = slot;
                 continue;
             }
             int slotX = center.x() + (int) Math.round((slot.x() - center.x()) * closeProgress);
@@ -243,6 +260,19 @@ public final class ClientHudOverlayManager {
                 graphics.centeredText(
                         minecraft.font, label, slotX, slotY - minecraft.font.lineHeight / 2, 0xFFFFFFFF
                 );
+            }
+        }
+        if (selectedSlot != null && selectedSlot.progress() * closeProgress > 0.01) {
+            int slotX = center.x() + (int) Math.round((selectedSlot.x() - center.x()) * closeProgress);
+            int slotY = center.y() + (int) Math.round((selectedSlot.y() - center.y()) * closeProgress);
+            ItemStack icon = selectedSlot.value().icon();
+            float emphasis = overlay.adaptive ? PaletteRadialLayout.selectionScale(selectedSlot.sourceIndex(),
+                    snapshot.selectedIndex(), snapshot.entries().size(), overlay.rotation.offsetRadians(nowMillis)) : 1;
+            if (!icon.isEmpty()) {
+                RadialWheelVisuals.renderItem(graphics, icon, slotX, slotY, emphasis);
+            } else {
+                graphics.centeredText(minecraft.font, selectedSlot.value().label(), slotX,
+                        slotY - minecraft.font.lineHeight / 2, 0xFFFFFFFF);
             }
         }
         if (overlay.adaptive && !snapshot.entries().isEmpty()) {
@@ -270,7 +300,8 @@ public final class ClientHudOverlayManager {
             RadialRotationState rotation,
             long closingStartedAtMillis,
             boolean adaptive,
-            int visibleCount
+            int visibleCount,
+            Component paletteTierLabel
     ) {
     }
 }

@@ -2,15 +2,17 @@ package com.davidblackcn.lorianarchorbit.interaction;
 
 /** Shared palette ring geometry, independent of Minecraft and of the active GUI scale. */
 public record PaletteRadialLayout(int radius, int visibleCount) {
-    // Includes the selected item's 10% emphasis (16 * 1.2 * 1.1 / 2).
+    // Includes the selected item's 14% emphasis (16 * 1.2 * 1.14 / 2).
     public static final int ITEM_HALF_SIZE = 11;
-    public static final int MINIMUM_RADIUS = 57;
-    // A 16-unit item scaled by 1.2, plus a little breathing room.
-    public static final double SLOT_SPACING = 21.2;
+    // A 12-item ring keeps the target arrow clear of the center text.
+    public static final int MINIMUM_RADIUS = 77;
+    public static final int BASELINE_COUNT = 12;
+    // Dense building rings trade icon separation for capacity; geometry is the only limit.
+    public static final double SLOT_SPACING = 10.0;
     // Reserve a multi-line top HUD (e.g. Jade) without depending on another mod's layout API.
     public static final int TOP_HUD_SAFE_AREA = 48;
-    // 26.2 Hud.extractSelectedItemName starts at height - 59 (creative: -45), plus backdrop/gap.
-    public static final int BOTTOM_HUD_SAFE_AREA = 64;
+    // Lower cutoff moved down so the ring uses the same top-limited radius in both directions.
+    public static final int BOTTOM_HUD_SAFE_AREA = 24;
 
     /** Smooth emphasis at the target slot; positional indices keep duplicate items independent. */
     public static float selectionScale(int sourceIndex, int selectedIndex, int count, double rotationRadians) {
@@ -19,12 +21,12 @@ public record PaletteRadialLayout(int radius, int visibleCount) {
         double angle = step * (sourceIndex - selectedIndex) + rotationRadians;
         double distance = Math.abs(Math.IEEEremainder(angle, Math.PI * 2)) / step;
         if (distance >= 1) return 1;
-        return (float) (1 + 0.10 * (1 + Math.cos(distance * Math.PI)) / 2);
+        return (float) (1 + 0.14 * (1 + Math.cos(distance * Math.PI)) / 2);
     }
 
     public static PaletteRadialLayout calculate(int count, int maximumRadius) {
         if (count < 0 || maximumRadius < 0) throw new IllegalArgumentException("negative ring dimensions");
-        int preferred = MINIMUM_RADIUS + (int) Math.round(Math.max(0, count - 1) * 1.8);
+        int preferred = MINIMUM_RADIUS + (int) Math.round(Math.max(0, count - BASELINE_COUNT) * 1.8);
         int radius = Math.min(preferred, maximumRadius);
         int capacity = radius < SLOT_SPACING / 2 ? 1
                 : Math.max(1, (int) Math.floor(Math.PI / Math.asin(SLOT_SPACING / (2 * radius))));

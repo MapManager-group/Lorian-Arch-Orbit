@@ -206,7 +206,9 @@ public final class ClientConfigScreen {
                 .name(text(key + ".name"))
                 .description(description(key))
                 .binding(defaultValue, getter, setter)
-                .controller(value -> EnumControllerBuilder.create(value).enumClass(type))
+                .controller(value -> EnumControllerBuilder.create(value).enumClass(type)
+                        .valueFormatter(mode -> text(key + "."
+                                + mode.name().toLowerCase(java.util.Locale.ROOT))))
                 .build();
         resettable.add(option);
         category.option(option);

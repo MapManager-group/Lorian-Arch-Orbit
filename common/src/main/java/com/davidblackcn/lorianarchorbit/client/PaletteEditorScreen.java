@@ -9,6 +9,7 @@ import com.davidblackcn.lorianarchorbit.interaction.RadialAnimationState;
 import com.davidblackcn.lorianarchorbit.interaction.RadialGeometry;
 import com.davidblackcn.lorianarchorbit.interaction.RadialMenuSnapshot;
 import com.davidblackcn.lorianarchorbit.interaction.RadialMenuWindow;
+import com.davidblackcn.lorianarchorbit.interaction.RadialSlot;
 import com.davidblackcn.lorianarchorbit.interaction.PaletteRadialLayout;
 import com.davidblackcn.lorianarchorbit.interaction.RadialRotationState;
 import com.davidblackcn.lorianarchorbit.interaction.ScrollAccumulator;
@@ -408,9 +409,20 @@ public final class PaletteEditorScreen extends WorkbenchScreen {
                 new RadialAnimationState(RadialAnimationMode.OFF, now, 1), now,
                 previewRotation.offsetRadians(now)
                         + ClientConfigRuntime.configManager().client().paletteTargetPosition().angleOffset());
+        RadialSlot<ItemStack> selectedSlot = null;
         for (var slot : slots) {
+            if (slot.selected()) {
+                selectedSlot = slot;
+                continue;
+            }
             RadialWheelVisuals.renderItem(graphics, slot.value(), slot.x(), slot.y(),
                     PaletteRadialLayout.selectionScale(slot.sourceIndex(), snapshot.selectedIndex(),
+                            snapshot.entries().size(), previewRotation.offsetRadians(now)));
+        }
+        if (selectedSlot != null) {
+            RadialWheelVisuals.renderItem(graphics, selectedSlot.value(),
+                    selectedSlot.x(), selectedSlot.y(),
+                    PaletteRadialLayout.selectionScale(selectedSlot.sourceIndex(), snapshot.selectedIndex(),
                             snapshot.entries().size(), previewRotation.offsetRadians(now)));
         }
         ItemStack selectedStack = stacks.get(previewSelection);

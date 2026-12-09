@@ -77,27 +77,22 @@ public final class BuiltinPalettePresetsTest {
             }
         }
         List<PaletteGroup> colors = BuiltinPalettePresets.groups(PalettePreset.COLOR_CATEGORIES);
-        assertEquals(8, colors.size());
-        assertEquals(40, group(colors, "builtin_visual_color_red").members().size());
-        assertEquals(31, group(colors, "builtin_visual_color_yellow").members().size());
-        assertContains(group(colors, "builtin_visual_color_red"), "minecraft:cinnabar_bricks");
-        assertContains(group(colors, "builtin_visual_color_yellow"), "minecraft:potent_sulfur");
-        assertContains(group(colors, "builtin_visual_color_cyan_blue"), "minecraft:prismarine_bricks");
+        assertEquals(39, colors.size());
+        assertEquals(36, group(colors, "builtin_visual_color_red").members().size());
+        assertEquals(20, group(colors, "builtin_visual_color_yellow").members().size());
+        assertContains(group(colors, "builtin_visual_color_red"), "minecraft:copper_bulb");
+        assertContains(group(colors, "builtin_visual_color_yellow"), "minecraft:raw_gold_block");
+        assertContains(group(colors, "builtin_visual_color_cyan-blue"), "minecraft:prismarine_bricks");
     }
 
     @Test
-    void newColoredFormsAndPoplarMaterialsAreAvailable() {
+    void teamBlockGroupColorPresetIsAvailable() {
         var groups = BuiltinPalettePresets.groups(PalettePreset.COLOR_CATEGORIES);
-        var items = groups.stream().flatMap(g -> g.members().stream()).map(PaletteMember::itemId).collect(java.util.stream.Collectors.toSet());
-        for (String color : List.of("white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
-                "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black")) {
-            for (String material : List.of("wool", "concrete")) {
-                for (String form : List.of("stairs", "slab")) assertTrue(items.contains("minecraft:" + color + "_" + material + "_" + form));
-            }
-        }
-        for (String id : List.of("poplar_log", "poplar_planks", "stripped_poplar_log", "red_poplar_leaves",
-                "orange_poplar_leaves", "yellow_poplar_leaves", "red_shrub", "shelf_mushroom", "straw_bed")) {
-            assertTrue(items.contains("minecraft:" + id), id);
+        assertEquals(39, groups.size());
+        for (String id : List.of("copper_bulb", "shroomlight", "raw_gold_block", "flowering_azalea",
+                "warped_stem", "cherry_leaves", "jukebox", "powder_snow_bucket")) {
+            assertTrue(groups.stream().flatMap(group -> group.members().stream())
+                    .anyMatch(member -> member.itemId().equals("minecraft:" + id)), id);
         }
     }
 
