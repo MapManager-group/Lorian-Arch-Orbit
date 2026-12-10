@@ -101,3 +101,9 @@
 - 🐛 fix(animation): give CLOCKWISE entries uniform stagger intervals and expansion durations
 - 🐛 fix(radial): reserve shared wheel keys for nonempty main hands even when the next palette layer is missing
 - 🔖 chore(release): bump mod version to 1.2.0
+- ✨ feat(palette): show the active wheel tier and preset on a centered third HUD line
+- ✨ feat(palette): rebuild visual color presets from the AlsaceTechnologyGroup's 39 LotTweaks wheel groups
+- ⚡ feat(palette): enlarge dense wheels, reduce slot spacing
+- 💄 style(palette): draw the selected item last with stronger emphasis
+- 💬 fix(localization): complete Chinese enum labels and rename the editor setting to Palette Editor
+- 🔖 chore(release): bump mod version to 1.2.1
