@@ -86,7 +86,7 @@ public final class BuiltinPalettePresetsTest {
     }
 
     @Test
-    void teamBlockGroupColorPresetIsAvailable() {
+    void multipleColorGradientPresetsAreAvailable() {
         var groups = BuiltinPalettePresets.groups(PalettePreset.COLOR_CATEGORIES);
         assertEquals(39, groups.size());
         for (String id : List.of("copper_bulb", "shroomlight", "raw_gold_block", "flowering_azalea",

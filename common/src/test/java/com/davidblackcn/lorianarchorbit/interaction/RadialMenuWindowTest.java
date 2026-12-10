@@ -34,7 +34,7 @@ public final class RadialMenuWindowTest {
         int selected = entries.indexOf("minecraft:jungle_log");
         assertTrue(selected >= 0);
         var window = RadialMenuWindow.from(entries, selected, 37);
-        // The team preset puts barrel immediately before jungle log.
+        // The current preset puts barrel immediately before jungle log.
         assertEquals("minecraft:barrel", window.orderedEntries().getLast().value());
         var switched = new RadialMenuSnapshot<>(entries, selected).rotate(-1);
         assertEquals(switched.selected().orElseThrow(), window.orderedEntries().getLast().value());
