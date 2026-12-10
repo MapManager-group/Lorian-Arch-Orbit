@@ -20,8 +20,8 @@
 
 - `features.<功能>.enabled`：独立开关。
 - `features.reach_extension.distance`：请求距离，范围 5–128，最终值由服务端确认。
-- `features.palette_wheel.animation`：`clockwise`、`expand` 或 `none`，新配置默认 `expand`。
-- `features.palette_wheel.primary_default_preset` / `secondary_default_preset`：`item_tag_a`（同类方块）、`item_tag_b`（同系列方块）或 `color_categories`（方块色系渐变）。新配置的一级默认 `color_categories`，二级默认 `item_tag_b`；已有选择保留。这些内部枚举名为兼容已有配置而保留，界面不显示开发代号。
+- `features.palette_wheel.animation`：`clockwise`（顺时针依次显现）、`expand`（同时向外展开）或 `off`（关闭动画），新配置默认 `expand`。
+- `features.palette_wheel.primary_default_preset` / `secondary_default_preset`：`item_tag_a`（同类方块）、`item_tag_b`（同系方块）或 `color_categories`（色系渐变）。“色系渐变”包含多条色系渐变预设。新配置的一级默认 `color_categories`，二级默认 `item_tag_b`；已有选择保留。这些内部枚举名为兼容已有配置而保留，界面不显示开发代号。
 - `features.smart_pick.mode`：`adjacent`、`range` 或 `context`。
 - `features.connected_texture_fix.walls|beds|doors|glass_panes|chests|pistons|nether_portals|end_portals`：各类连接面修复开关；箱子修复保留双箱状态的半箱裸露连接面；活塞修复伸出的普通与粘性活塞底座和活塞头之间的连接截面，两个传送门修复可独立开关且默认开启。此前的单一 `portals` 字段会作为两个新开关的默认值。
 - `features.invisible_blocks.currently_visible`：上次显示状态；`show_barriers` 与 `show_light_blocks` 控制类型。
@@ -41,7 +41,7 @@ Optimized Block Entities（OBE）会将关闭的箱子转换为静态地形模�
 
 “行为”设置中新增“目标物品的位置”：`features.palette_wheel.target_position`，可选 `bottom`（默认最下方）、`top`、`left`、`right`。一级、二级、临时色轮及编辑器预览共用此选项；旧配置缺少该字段时自动使用最下方，成员顺序和滚轮方向不变。
 
-“行为”设置中的“指示箭头样式”对应 `features.palette_wheel.arrow_style`，中英文界面均直接显示 `Vanilla`、`Arrow`、`Pointer`、`None`，配置值分别为 `vanilla`、`arrow`、`pointer`、`none`。默认 Vanilla 参考原版地图的绿色标记；Arrow 为短箭头，Pointer 为收细指尖的手形指针，None 不绘制箭头。三个箭头统一使用原版绿色与黑色描边，应用于一级、二级、临时色轮及编辑器预览。缺失或无效值回退 Vanilla；旧 `shift` 兼容迁移为 `arrow`，已保存的 Pointer 选择保留。希望旧配置改用新默认样式时，可手动选择 Vanilla 或恢复默认。
+“行为”设置中的“指示箭头样式”对应 `features.palette_wheel.arrow_style`。中文界面显示 `原版`、`箭头`、`指针`、`无`，英文界面显示 `Vanilla`、`Arrow`、`Pointer`、`None`，配置值分别为 `vanilla`、`arrow`、`pointer`、`none`。默认 `vanilla` 参考原版地图的绿色标记；`arrow` 为短箭头，`pointer` 为收细指尖的手形指针，`none` 不绘制箭头。三个箭头统一使用原版绿色与黑色描边，应用于一级、二级、临时色轮及编辑器预览。缺失或无效值回退 `vanilla`；旧 `shift` 兼容迁移为 `arrow`，已保存的 `pointer` 选择保留。希望旧配置改用新默认样式时，可手动选择 `vanilla` 或恢复默认。
 
 环内箭标始终指向配置的目标方向，自身保留轻微往复动效（900 毫秒周期、3 逻辑单位行程），不跟随方块滚动，也不会被滚动重置。目标位置的方块最多放大 10%，转动时按距离平滑过渡；None 只隐藏箭头，不影响此效果或选择位置。一级、二级、临时 HUD 色轮统一在准星下方先显示物品名，再显示“当前位置／总数 · 滚轮切换”。环半径不足或展开／收拢初期会暂时隐藏箭标，避免压住中央名称。HUD 色轮顶部预留多行信息区（例如 Jade），底部预留快捷栏物品名称；GUI 倍率较大时留白同步扩大。此处不读取 Jade 的自定义位置或缩放，移动到其他位置或特别高的外部 HUD 仍可能与色轮重叠。
 

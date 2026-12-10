@@ -14,6 +14,8 @@ Scrolling immediately replaces the item in the selected hotbar slot. No extra cl
 
 ![Color wheel](image/物品色轮示意.png)
 
+The three centered lines under the crosshair show the item name, `current / total · scroll to browse`, and the active tier with its preset, such as `Primary wheel (Color Gradients)`. The temporary wheel only shows `Temporary wheel`.
+
 ## Primary, Secondary, and Temporary Wheels
 
 | Wheel | How to open it | Use |
@@ -23,10 +25,10 @@ Scrolling immediately replaces the item in the selected hotbar slot. No extra cl
 | Temporary | Quickly press `R` three times, holding the third press | The complete result from the gradient editor |
 
 - Primary and secondary wheels find a group using the **currently held item**; the group needs at least two valid, distinct members
-- Each layer can use a **block type, block family, or Block Color Gradients** preset, or your own groups from the editor
+- Each layer can use a **Block Types, Block Families, or Color Gradients** preset. Color Gradients contains multiple color gradient presets, or you can use your own groups from the editor
 - Generate and apply a temporary wheel in the gradient editor first. It can then open even with an empty hand, preserves repeated positions, and clears when the game restarts
 
-If the wheel cannot fit every member, a “position / total” counter appears. Keep scrolling to access the rest; a smaller window does not remove any members.
+Wheels expand within the screen's safe area and reduce slot spacing to fit more members. If the count still exceeds the geometric capacity, a “position / total” counter appears. Keep scrolling to access the rest; a smaller window does not remove any members.
 
 ## Edit Your Own Wheel
 
@@ -70,9 +72,9 @@ Press `O` to open the configuration screen and adjust wheel preferences:
 - **Target item position**: bottom, top, left, or right; bottom by default
 - **Wheel rotation direction**: clockwise or counterclockwise when scrolling up; scrolling down reverses it. Clockwise is the default and keeps the original behavior
 - **Arrow style**: `Vanilla`, `Arrow`, `Pointer`, or `None`; defaults to `Vanilla`, while `None` hides the arrow
-- Wheels and editor screens adapt to window size and GUI scale. Crowded wheels show fewer members at once, with all members still accessible by scrolling
+- Wheels and editor screens adapt to window size and GUI scale. Crowded wheels expand and reduce slot spacing, with all members still accessible by scrolling
 
-The indicator points to the target item, and the selected block enlarges slightly. The indicator's own animation is independent of wheel rotation.
+The indicator points to the target item. The selected block is drawn last with about 14% extra scale, so neighboring items cannot cover it; no outline is used. The indicator's own animation is independent of wheel rotation.
 
 ## Back, Switch Pages, and Exit
 
@@ -97,8 +99,10 @@ On Fabric, an empty-hand press of a shared wheel key is passed to Radial even wh
 
 Radial's **Pick Item** action has a separate target item field, a selector and a **Use held item** button (including components). Its icon can be configured independently. An empty target retains compatibility with old slots by using the icon item; an invalid non-empty target is rejected instead of falling back. The action remains Creative-only.
 
-## v1.2.0 defaults
+## v1.2.1 defaults
 
-New configurations and Restore Defaults use the **Block Color Gradients** primary preset and `EXPAND` animation. The secondary preset remains block family. Existing settings and custom groups are preserved. `CLOCKWISE` reveals entries in sequence with equal expansion durations.
+New configurations and Restore Defaults use the **Color Gradients** primary preset (multiple color gradient presets) and the `EXPAND` animation. The secondary preset remains **Block Families**. Existing settings and custom groups are preserved. `CLOCKWISE` reveals entries in sequence with equal expansion durations.
+
+The third centered line shows the active tier and preset. Large-wheel capacity is derived from radius and slot spacing.
 
 When the palette feature is enabled and shares its regular shortcut with Radial, only an empty main hand yields to Radial. Missing layers on repeated presses do not open Radial. This arbitration also applies outside Creative mode; the offhand does not affect it. Separate Radial shortcuts and a disabled palette feature remain unaffected.

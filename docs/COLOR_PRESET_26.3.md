@@ -1,5 +1,8 @@
 # 26.3 color-category additions
 
+> [!NOTE]
+> 这是 1.2.0 时期的历史预设报告。1.2.1 起 `color_explicit` 已改为多条色系渐变预设，下表只用于追溯当时的 87 项新增与排列，不代表当前默认色系分组。当前预设见 `common/src/main/resources/assets/lorian_arch_orbit/palette_presets/default.json` 与 [色轮使用教程](PALETTE_GUIDE.md)。
+
 The 87 new obtainable block items were checked against the 26.3 and 26.2 vanilla JAR assets. Wall signs and the potted sapling have no separate item and are excluded. Cushions are not block-state entries. Existing members retain their relative order.
 
 Wool and concrete stairs/slabs follow their full block. Other additions are inserted next to a reviewed nearest existing representative in OkLab using alpha-weighted linear-sRGB vanilla sprite means; named leaves/shrubs remain in their named color family. Model side/all/particle textures provide representatives (wood planks for signs; particle sprites for special models). This is a stable vanilla default, not a resource-pack-dependent automatic rewrite of user groups.

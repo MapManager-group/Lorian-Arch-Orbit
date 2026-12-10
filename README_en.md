@@ -18,8 +18,9 @@ Except for **interaction reach modification**, which requires server support, al
 ### Primary / Secondary / Temporary Item Color Wheels
 
 - Hold `R` to open the **primary wheel**; quickly double-tap and hold the second press for the **secondary wheel**, or triple-tap and hold the third press for the **temporary wheel**. Scroll to switch held items, then release to close
-- Choose from three group presets: **block type, block family, and color**. You can also edit groups, reorder items, and share them through **JSON files or share codes**
-- Wheels adapt to the window size, with configurable target positions and indicator styles; the temporary wheel can use gradient results directly
+- Choose from three group presets: **Block Types, Block Families, and Color Gradients**. Color Gradients contains multiple color gradient presets covering colors, shapes, and building purposes. You can also edit groups, reorder items, and share them through **JSON files or share codes**
+- Wheels adapt to the window size, with configurable target positions and indicator styles. The three centered lines under the crosshair show the item name, the current position/count, and the active tier with its preset
+- Large wheels expand and reduce slot spacing; the selected item is drawn last with a slight emphasis. The temporary wheel can use gradient results directly
 
 See the [Color Wheel Guide](docs/PALETTE_GUIDE_en.md) for details.
 
