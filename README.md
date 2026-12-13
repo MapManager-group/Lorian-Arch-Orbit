@@ -5,109 +5,105 @@
 
 中文 · [English](README_en.md)
 
-<img src="./docs/image/icon-old.png" width="400" alt="色轮在自己动w~">
+<img src="./docs/image/icon.png" width="400" alt="Lorian’s Arch Orbit">
 
-面向创造模式建筑师、地图作者和整合包团队的建筑辅助 Mod。支持 Minecraft 26.2、Fabric 与 NeoForge，主要功能均可独立开关并热重载。
+Lorian’s Arch Orbit 是一款面向创造模式的建筑辅助 Mod。建造时，你可以用滚轮切换一组材料，按住中键选取周围方块，也可以用当前资源包的纹理给墙面或地板配色。
+
+## 安装与版本
+
+v1.3.0 支持以下三个 Minecraft 版本，均使用 Java 25。请按游戏版本和加载器选择对应的 JAR，放进游戏实例的 `mods` 目录。
+
+| Minecraft | 加载器 | 麦秆床修复 | Radial 联动 |
+| --- | --- | --- | --- |
+| 26.2 | Fabric、NeoForge | 此版本没有麦秆床 | 仅 Fabric |
+| 26.3 | Fabric、NeoForge | 支持 | 仅 Fabric |
+| 26.4 | Fabric、NeoForge | 支持 | 暂未启用 |
+
+- **Fabric** 需要 [Fabric API](https://modrinth.com/mod/fabric-api) 和 [Architectury API](https://modrinth.com/mod/architectury-api)。
+- **NeoForge** 需要 [Architectury API](https://modrinth.com/mod/architectury-api)。
+- **配置界面** 需要 [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/yacl)。Fabric 还可以安装 [Mod Menu](https://modrinth.com/mod/modmenu)，从模组列表进入配置。
+
+只安装在客户端就能使用色轮、渐变配色、智能选取和显示修复。要修改交互距离，服务端也需要安装本 Mod 和相应依赖，并开启授权。
 
 ## 基本功能
 
-默认按 `O` 打开配置界面，按 `P` 打开编辑器。所有按键都可在 Minecraft 按键设置中修改。
+默认按 `P` 打开编辑器，按 `O` 打开配置。按键可在 Minecraft 的控制设置中修改。
 
-除 **交互距离修改** 需服务端支持外，其余功能均为客户端功能。
+### 物品色轮
 
-### 一级/二级/临时物品色轮
+在创造模式下手持红色混凝土，按住 `R`，滚动鼠标滚轮切换材料，松开按键即可继续建造。滚动会直接替换当前快捷栏槽位的物品。
 
-- 默认按住 `R` 打开**一级色轮**，快速双按、第二次按住打开**二级色轮**，三连按、第三次按住打开**临时色轮**；滚轮切换手持物品，松开关闭
-- 默认提供 **同类方块、同系列方块、方块色系渐变** 三种分组预设，也可以自己编辑分组、调整顺序，通过 **JSON/分享码** 分享给其他人
-- 色轮会随窗口大小适配，可选择目标物品的位置及指示箭头样式；临时色轮可直接使用渐变配色的结果
+| 色轮 | 默认按法 | 新配置下的用途 |
+| --- | --- | --- |
+| 一级 | 按住 `R` | 按“色系渐变”选相近颜色的材料 |
+| 二级 | 快速按两次 `R`，第二次按住 | 按“同系方块”切换同一系列的材料 |
+| 临时 | 快速按三次 `R`，第三次按住 | 使用渐变配色器中已应用的结果 |
 
-详细使用方法见 [色轮使用教程](docs/PALETTE_GUIDE.md)。
+一级和二级都可以改用“同类方块”，例如在不同材料的楼梯之间切换。26.4 新增的 25 个方块都已加入三种预设。你还可以自己分组、调整顺序，通过分享码或 JSON 把分组发给其他人。
 
-![物品色轮示意](./docs/image/物品色轮示意.png)
+在 26.2 和 26.3 的 Fabric 版中，如果与 Radial 共用按键，启用色轮后主手非空时由本 Mod 响应，即使手持物品没有匹配分组。空手时按键交给 Radial。想空手打开临时色轮，可以给它单独绑定一个键。
+
+[色轮使用教程](docs/PALETTE_GUIDE.md)
+
+![手持红色混凝土打开一级色轮](./docs/image/物品色轮示意.png)
 
 ### 渐变配色
 
-- 选择颜色或方块作为节点，生成一组由浅到深、由暖到冷，或自己指定颜色过渡的方块渐变
-- 支持选择方块不同面的纹理、替换并锁定单个结果，以及真实纹理平铺和前后结果对比
-- 结果可应用到**临时色轮、物品栏或永久色轮分组**；渐变参数与候选集合也可以单独导入导出
+按 `P` 进入 **渐变配色器**。选取两种或更多颜色作为节点，也可以直接从方块的指定面取色。生成后可以替换并锁定某一格，平铺查看纹理，或对比前后两次结果。
 
-详细使用方法见 [渐变配色教程](docs/GRADIENT_GUIDE.md)。颜色由当前启用的游戏资源与资源包在本地计算，首次使用无需联网；标准模型的新方块会自动加入候选。
+配色器在本地读取游戏资源和已启用的资源包，无需联网。结果可以应用到临时色轮、物品栏或永久色轮分组。想下次继续调整，可单独导出渐变参数和候选集合。
 
-![颜色节点示例](./docs/image/颜色节点示例.png)
+[渐变配色教程](docs/GRADIENT_GUIDE.md)
 
+![渐变配色器中的颜色节点](./docs/image/颜色节点示例.png)
 
 ### 智能中键选取
 
-- 中键短按保持原版选取，按住约 100 ms 后打开**候选轮盘**，选择周围方块
-- 提供 **相邻模式、范围模式、上下文模式**，默认启用上下文模式
+在创造模式下对准方块，短按中键仍按原版方式选取。按住约 100 毫秒，周围有至少两种候选时会出现轮盘。滚动选择，松开中键确认。
 
-![智能中键候选轮盘](./docs/image/智能中键候选轮盘.png)
+默认的**上下文模式**会参考周围材料和最近的选择。也可以在配置中改用**相邻模式**或**范围模式**。
+
+![从周围方块中选取材料](./docs/image/智能中键候选轮盘.png)
 
 ### 交互距离修改
 
-- 默认按住 `G` 并使用鼠标滚轮调节 5–128 格交互距离，功能默认关闭
-- 必须在客户端和服务端同时安装本 Mod，并由服务端配置授权
+此功能在客户端和服务端默认都关闭。按[服务端配置](CONFIGURATION.md#服务端配置)启用后，在创造模式下按住 `G` 并滚动，每次调整 1 格。同时按住潜行键时每次调整 8 格。可调范围为 5–128 格，实际距离受服务端上限约束。
 
-![交互距离修改](./docs/image/交互距离修改.png)
+![调整方块交互距离](./docs/image/交互距离修改.png)
 
 ### 连接材质修复
 
-- 补齐标准墙、玻璃板、床、门、箱子和伸出活塞的缺失连接面，以及地狱传送门四个边缘面、末地传送门五个非顶面的材质
-- 各项修复均可在配置中独立开关；也包括关闭方块更新后，双箱被移除一半时的裸露连接面
+当建筑中只保留床头、半扇门或半个双箱时，Mod 会补齐露出的连接面。26.3 起，单独保留的麦秆床头和床尾都会按麦秆底座的高度补面。
 
-![连接材质修复示例](./docs/image/连接材质修复示例.png)
+还支持标准墙、玻璃板、伸出的活塞、地狱传送门的四个边缘面和末地传送门的五个非顶面。每类修复都能独立开关，只改变显示效果。
+
+![连接材质修复示例，图中的麦秆床从 Minecraft 26.3 起提供](./docs/image/连接材质修复示例.png)
 
 ### 不可见方块显示
 
-- 默认按 `V` 同时切换屏障和光源方块的显示，可在配置中筛选类型
+按 `V` 显示或隐藏屏障、光源方块和结构空位。按 `O` 打开配置，在“行为”中选择要显示的类型。结构空位（`minecraft:structure_void`）使用原版图标和品红色半透明背景，选取范围和碰撞规则保持原样。
 
-![屏障和光源方块显示](./docs/image/屏障和光源方块显示.png)
-
-## 依赖
-
-### Fabric
-
-- [Fabric API](https://modrinth.com/mod/fabric-api)
-- [Architectury API](https://modrinth.com/mod/architectury-api)
-- [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/yacl)：使用配置界面时需要
-- [Mod Menu](https://modrinth.com/mod/modmenu)：可选，提供模组菜单入口
-
-### NeoForge
-
-- [Architectury API](https://modrinth.com/mod/architectury-api)
-- [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/yacl)：使用配置界面时需要
-
-Fabric 端提供 **Radial** 可选兼容：两个轮盘绑定同一个键时，能打开本 Mod 色轮的情况下优先打开色轮，否则交给 Radial。也可以分别设置按键。
+![屏障、光源方块和结构空位的显示效果](./docs/image/不可见方块显示.png)
 
 ## 文档
 
-### 中文
-
-- [色轮使用教程](docs/PALETTE_GUIDE.md)
-- [渐变配色教程](docs/GRADIENT_GUIDE.md)
-- [配置文件与故障排查](CONFIGURATION.md)
-- [HueBlocks 数据与预设优化说明](docs/HUEBLOCKS.md)
-- [向上迁移指南](docs/UPWARD_MIGRATION.md)
-- [向下迁移指南](docs/DOWNWARD_MIGRATION.md)
-- [更新记录](UPDATE_NOTES.md)
-
-### English
-
-- [Color Wheel Guide](docs/PALETTE_GUIDE_en.md)
-- [Gradient Guide](docs/GRADIENT_GUIDE_en.md)
+- [色轮使用教程](docs/PALETTE_GUIDE.md) · [Color Wheel Guide](docs/PALETTE_GUIDE_en.md)
+- [渐变配色教程](docs/GRADIENT_GUIDE.md) · [Gradient Guide](docs/GRADIENT_GUIDE_en.md)
+- [配置文件与故障排查](CONFIGURATION.md) · [版本兼容性](docs/VERSION_COMPATIBILITY.md) · [更新记录](UPDATE_NOTES.md)
+- [项目设计](DESIGN.md) · [本地配色与候选预设](docs/HUEBLOCKS.md)
+- [向上迁移指南](docs/UPWARD_MIGRATION.md) · [向下迁移指南](docs/DOWNWARD_MIGRATION.md)
 
 ## TODO
 
-1. 结构方块显示
-2. 自定义工具&命令轮盘
+1. 编辑器 GUI 优化
 
 ## 鸣谢
 
-- [LotTweaks](https://github.com/aruma256/LotTweaks)：色轮、智能选取和交互距离的行为参考。
-- [Visible Barriers](https://github.com/AmyMialeeMods/visiblebarriers)：不可见方块显示行为参考。
-- [HueBlocks](https://github.com/1280px/hueblocks)：渐变配色功能参考及历史候选预设来源；当前颜色在本地计算。
+- [LotTweaks](https://github.com/aruma256/LotTweaks) 提供了色轮、智能选取和交互距离的行为参考。
+- [Visible Barriers](https://github.com/AmyMialeeMods/visiblebarriers) 提供了不可见方块显示的行为参考。
+- [HueBlocks](https://github.com/1280px/hueblocks) 提供了渐变配色的设计参考和早期候选预设。
 - 可爱的酒狐。
 
 ## 协议
 
-[MIT License](LICENSE).
+[MIT License](LICENSE)
