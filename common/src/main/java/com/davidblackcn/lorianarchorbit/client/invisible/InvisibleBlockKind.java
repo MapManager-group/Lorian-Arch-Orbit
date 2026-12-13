@@ -2,5 +2,6 @@ package com.davidblackcn.lorianarchorbit.client.invisible;
 
 public enum InvisibleBlockKind {
     BARRIER,
-    LIGHT
+    LIGHT,
+    STRUCTURE_VOID
 }

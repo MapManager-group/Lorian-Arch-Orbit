@@ -12,11 +12,24 @@ class GradientRecipeTest {
     private final HueGradient.Candidate candidate = new HueGradient.Candidate("minecraft:stone",
             new HueBlocksData.Block("stone.png", 0x808080, HueColor.fromRgb(0x808080), Set.of("north")));
     @Test void newWorkbenchUsesBuildButSavedPaletteChoiceSurvives() {
-        var state = new GradientWorkbench(); assertEquals("build", state.palette);
+        var state = new GradientWorkbench(); assertEquals("Build-friendly blocks", state.palette);
         state.palette = "all";
         var recipe = GradientRecipe.decode(GradientRecipe.encode(state, false));
         var restored = new GradientWorkbench(); recipe.apply(restored, List.of());
         assertEquals("all", restored.palette);
+    }
+    @Test void defaultAndLegacyRecipesResolveToANonemptyLocalPalette() throws Exception {
+        var state = new GradientWorkbench();
+        var legacy = JsonParser.parseString(GradientRecipe.encode(state, false)).getAsJsonObject();
+        legacy.addProperty("palette", "build");
+        assertEquals(state.palette, GradientRecipe.decode(legacy.toString()).palette());
+        try (var stream = getClass().getResourceAsStream("/assets/lorian_arch_orbit/hueblocks/local_palettes.json")) {
+            var palettes = JsonParser.parseString(new String(stream.readAllBytes(),
+                    java.nio.charset.StandardCharsets.UTF_8)).getAsJsonArray();
+            assertTrue(palettes.asList().stream().map(entry -> entry.getAsJsonObject())
+                    .anyMatch(p -> p.get("name").getAsString().equals(state.palette)
+                            && !p.getAsJsonArray("textures").isEmpty()));
+        }
     }
     @Test void parametersAndExclusionsRoundTripWithoutResultsOrLocks() {
         var source = new GradientWorkbench(); source.setBlock(candidate); source.oklab = false; source.face = "north";

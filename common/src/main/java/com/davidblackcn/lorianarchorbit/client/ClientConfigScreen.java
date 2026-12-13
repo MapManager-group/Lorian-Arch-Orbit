@@ -130,6 +130,8 @@ public final class ClientConfigScreen {
                 draft::showBarriers, draft::setShowBarriers);
         addBoolean(behavior, resettable, "invisible_blocks.show_light_blocks", true,
                 draft::showLightBlocks, draft::setShowLightBlocks);
+        addBoolean(behavior, resettable, "invisible_blocks.show_structure_voids", true,
+                draft::showStructureVoids, draft::setShowStructureVoids);
 
         ConfigCategory.Builder interfaceCategory = ConfigCategory.createBuilder()
                 .name(text("category.interface"));

@@ -32,6 +32,7 @@ public final class ClientConfigSnapshot {
     private final boolean invisibleBlocksVisible;
     private final boolean showBarriers;
     private final boolean showLightBlocks;
+    private final boolean showStructureVoids;
     private final boolean hudEnabled;
 
     ClientConfigSnapshot(
@@ -61,6 +62,7 @@ public final class ClientConfigSnapshot {
             boolean invisibleBlocksVisible,
             boolean showBarriers,
             boolean showLightBlocks,
+            boolean showStructureVoids,
             boolean hudEnabled
     ) {
         this.document = document.deepCopy();
@@ -89,6 +91,7 @@ public final class ClientConfigSnapshot {
         this.invisibleBlocksVisible = invisibleBlocksVisible;
         this.showBarriers = showBarriers;
         this.showLightBlocks = showLightBlocks;
+        this.showStructureVoids = showStructureVoids;
         this.hudEnabled = hudEnabled;
     }
 
@@ -192,6 +195,10 @@ public final class ClientConfigSnapshot {
 
     public boolean showLightBlocks() {
         return showLightBlocks;
+    }
+
+    public boolean showStructureVoids() {
+        return showStructureVoids;
     }
 
     public boolean hudEnabled() {

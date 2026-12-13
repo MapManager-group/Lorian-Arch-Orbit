@@ -178,7 +178,7 @@ public final class InteractionSmoke implements net.fabricmc.api.ClientModInitial
             sessionConstructor.setAccessible(true);
             var session = sessionConstructor.newInstance((Object)null);
             var gradient = (HueGradientScreen) session.page("gradient"); c.setScreenAndShow(gradient);
-            require(session.gradientState.palette.equals("build"), "gradient defaults to building blocks");
+            require(!gradient.candidates().isEmpty(), "building palette has candidates");
             require(HueBlocksRuntime.repository().data() != null, "local color data loaded");
             var summary = (Component) call(HueGradientScreen.class, gradient, "dataStatus", new Class<?>[]{boolean.class}, false);
             var detail = (Component) call(HueGradientScreen.class, gradient, "dataStatus", new Class<?>[]{boolean.class}, true);

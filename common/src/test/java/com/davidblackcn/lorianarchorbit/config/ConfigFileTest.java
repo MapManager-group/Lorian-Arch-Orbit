@@ -50,6 +50,7 @@ public final class ConfigFileTest {
         assertFalse(client.client().invisibleBlocksVisible());
         assertTrue(client.client().showBarriers());
         assertTrue(client.client().showLightBlocks());
+        assertTrue(client.client().showStructureVoids());
         assertTrue(client.client().fixPistons());
         assertTrue(client.client().fixGlassPanes());
         assertTrue(client.client().fixChests());
