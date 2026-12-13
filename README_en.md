@@ -5,111 +5,111 @@
 
 [中文](README.md) · English
 
-<img src="./docs/image/icon.png" width="400" alt="The color wheel is moving on its own w~">
+<img src="./docs/image/icon.png" width="400" alt="Lorian’s Arch Orbit">
 
-A building-assistance mod for Creative builders, map makers, and modpack teams. It supports Minecraft 26.3 on Fabric and NeoForge; major features can be toggled independently and hot-reloaded.
+Lorian’s Arch Orbit helps you build in Creative mode. Scroll through a set of materials, hold the middle mouse button to pick a nearby block, or use textures from your active resource packs to plan a gradient for a wall or floor.
+
+## Installation and versions
+
+All three supported Minecraft versions use Java 25. Choose the v1.3.0 JAR that matches both your Minecraft version and loader. Place it in your game instance’s `mods` folder.
+
+| Minecraft | Loaders | Straw bed fix | Radial integration |
+| --- | --- | --- | --- |
+| 26.2 | Fabric, NeoForge | No straw beds in this version | Fabric only |
+| 26.3 | Fabric, NeoForge | Supported | Fabric only |
+| 26.4 | Fabric, NeoForge | Supported | Unavailable |
+
+- **Fabric** requires [Fabric API](https://modrinth.com/mod/fabric-api) and [Architectury API](https://modrinth.com/mod/architectury-api).
+- **NeoForge** requires [Architectury API](https://modrinth.com/mod/architectury-api).
+- The **configuration screen** requires [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/yacl). On Fabric, [Mod Menu](https://modrinth.com/mod/modmenu) also provides a settings shortcut in the mod list.
+
+The wheels, gradient workbench, smart pick and rendering features work with just the client installation. To adjust block reach, the server also needs the mod, its dependencies and a configuration that grants access.
 
 ## Features
 
-Press `O` to open the configuration screen or `P` to open the editor. All keybindings can be changed in Minecraft's Controls settings.
+Press `P` to open the editor or `O` for settings. You can change the default bindings in Minecraft’s Controls menu.
 
-Except for **interaction reach modification**, which requires server support, all features are client-side.
+### Item color wheels
 
-### Primary / Secondary / Temporary Item Color Wheels
+In Creative mode, select red concrete on your hotbar. Hold `R` and scroll to switch materials. Each scroll replaces the item in the selected hotbar slot. Release the key to keep building.
 
-- Hold `R` to open the **primary wheel**; quickly double-tap and hold the second press for the **secondary wheel**, or triple-tap and hold the third press for the **temporary wheel**. Scroll to switch held items, then release to close
-- Choose from three group presets: **Block Types, Block Families, and Color Gradients**. Color Gradients contains multiple color gradient presets covering colors, shapes, and building purposes. You can also edit groups, reorder items, and share them through **JSON files or share codes**
-- Wheels adapt to the window size, with configurable target positions and indicator styles. The three centered lines under the crosshair show the item name, the current position/count, and the active tier with its preset
-- Large wheels expand and reduce slot spacing; the selected item is drawn last with a slight emphasis. The temporary wheel can use gradient results directly
+| Wheel | Default gesture | Default selection |
+| --- | --- | --- |
+| Primary | Hold `R` | **Color Gradients** groups materials by similar colors |
+| Secondary | Tap `R` twice and hold the second press | **Block Families** groups related materials |
+| Temporary | Tap `R` three times and hold the third press | The result you applied in the gradient workbench |
 
-See the [Color Wheel Guide](docs/PALETTE_GUIDE_en.md) for details.
+Either permanent wheel can use **Block Types** to switch between materials of the same shape, such as stairs. All three presets include the 25 new blocks in 26.4. Create and reorder your own groups, then share them by code or JSON file.
 
-![Item color wheel](./docs/image/物品色轮示意.png)
+On Fabric for 26.2 and 26.3, the enabled wheel takes priority over Radial on a shared key whenever your main hand holds an item, even if no group matches. With an empty hand, the key opens Radial. Assign a separate key to the temporary wheel to use it empty-handed.
 
-### Block Gradients
+[Color Wheel Guide](docs/PALETTE_GUIDE_en.md)
 
-- Choose colors or blocks as stops to generate a light-to-dark, warm-to-cool, or custom block gradient
-- Select textures from different block faces, replace and lock individual results, and inspect tiled textures or compare results
-- Apply results to a **temporary wheel, inventory, or permanent wheel group**; gradient parameters and candidate palettes can also be imported and exported separately
+![Opening the primary wheel with red concrete](./docs/image/物品色轮示意.png)
 
-See the [Gradient Guide](docs/GRADIENT_GUIDE_en.md) for details. Colors are calculated locally from active game resources and resource packs. No initial download is required; new blocks using standard models are discovered automatically.
+### Block gradients
 
-![Color stop example](./docs/image/颜色节点示例.png)
+Press `P` and open **Gradient workbench**. Choose two or more colors, or sample specific block faces. You can replace and lock individual positions, preview tiled textures and compare results.
 
-### Smart Middle-Click Pick Block
+The workbench reads game resources and active packs locally, even offline. Apply a result to the temporary wheel, inventory or a permanent wheel group. Export your gradient settings or candidate palette to reuse them later.
 
-- A short middle-click keeps vanilla Pick Block behavior; holding for about 100 ms opens a **candidate wheel** for nearby blocks
-- Choose between **adjacent, range, and context** modes; context mode is enabled by default
+[Gradient Guide](docs/GRADIENT_GUIDE_en.md)
 
-![Smart pick candidate wheel](./docs/image/智能中键候选轮盘.png)
+![Color nodes in the gradient workbench](./docs/image/颜色节点示例.png)
 
-### Interaction Reach Modification
+### Smart Pick Block
 
-- Hold `G` and scroll to adjust interaction reach from 5 to 128 blocks; disabled by default
-- Requires this mod on both the client and server, with authorization in the server configuration
+In Creative mode, aim at a block. A quick middle-click keeps vanilla Pick Block behavior. Hold for about 100 ms to open the wheel when at least two distinct candidates are available. Scroll to choose one and release to confirm.
 
-![Interaction reach adjustment](./docs/image/交互距离修改.png)
+The default **Context** mode considers nearby materials and recent picks. You can switch to **Adjacent** or **Range** in settings.
 
-### Connected-Texture Fixes
+![Picking a nearby building material](./docs/image/智能中键候选轮盘.png)
 
-- Fills missing joining faces on standard walls, glass panes, beds, doors, chests, and extended pistons, plus the four narrow Nether Portal edge faces and the five non-top End Portal faces
-- Each fix can be toggled independently, including the exposed joining face left when one double-chest half is removed with block updates disabled
+### Block interaction reach
 
-![Connected-texture fixes](./docs/image/连接材质修复示例.png)
+Both the server and client start with this feature disabled. In `config/lorian_arch_orbit/server.json`, the server administrator must set `features.reach_extension.enabled` to `true`. On the client, press `O` and turn on **Features → Reach extension**.
 
-### Invisible-Block Display
+In Creative mode, hold `G` and scroll to change reach by one block per step. Hold the sneak key too for eight-block steps. The range is 5–128 blocks, subject to the server limit.
 
-- Press `V` to toggle barrier and light-block display together; the types can be filtered in the configuration
+![Adjusting block interaction reach](./docs/image/交互距离修改.png)
 
-![Barrier and light-block display](./docs/image/屏障和光源方块显示.png)
+### Connected-texture fixes
 
-## Dependencies
+The mod fills exposed seams when only half of a bed, door or double chest remains. From 26.3 onward, the repaired ends of isolated straw bed heads and feet match the height of the straw base.
 
-### Fabric
+You can also enable individual fixes for standard walls, glass panes, extended pistons, the four narrow edges of Nether portals, and the sides and bottom of End portals. These fixes only affect rendering.
 
-- [Fabric API](https://modrinth.com/mod/fabric-api)
-- [Architectury API](https://modrinth.com/mod/architectury-api)
-- [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/yacl): needed for the configuration screen
-- [Mod Menu](https://modrinth.com/mod/modmenu): optional, provides a mod-menu entry
+![Connected-texture fixes including straw beds, available from Minecraft 26.3](./docs/image/连接材质修复示例.png)
 
-### NeoForge
+### Invisible blocks
 
-- [Architectury API](https://modrinth.com/mod/architectury-api)
-- [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/yacl): needed for the configuration screen
+Press `V` to show or hide barriers, light blocks and structure voids. Press `O` and open **Behavior** to choose which types to show. Structure voids (`minecraft:structure_void`) use the vanilla icon on a translucent magenta background. Selection and collision shapes stay the same.
 
-Fabric includes optional **Radial** compatibility: when both wheels share a key, this mod takes priority if its wheel can open; otherwise, Radial handles the key. Separate bindings also work.
+![Visible markers for barriers, light blocks and structure voids](./docs/image/不可见方块显示.png)
 
 ## Documentation
 
-### English
+- [Color Wheel Guide](docs/PALETTE_GUIDE_en.md) · [色轮使用教程](docs/PALETTE_GUIDE.md)
+- [Gradient Guide](docs/GRADIENT_GUIDE_en.md) · [渐变配色教程](docs/GRADIENT_GUIDE.md)
+- [Release history](UPDATE_NOTES.md)
 
-- [Color Wheel Guide](docs/PALETTE_GUIDE_en.md)
-- [Gradient Guide](docs/GRADIENT_GUIDE_en.md)
+Additional documentation in Chinese
 
-### 中文 / Chinese
-
-- [色轮使用教程](docs/PALETTE_GUIDE.md)
-- [渐变配色教程](docs/GRADIENT_GUIDE.md)
-- [配置文件与故障排查](CONFIGURATION.md)
-- [HueBlocks 数据与预设优化说明](docs/HUEBLOCKS.md)
-- [向上迁移指南](docs/UPWARD_MIGRATION.md)
-- [向下迁移指南](docs/DOWNWARD_MIGRATION.md)
-- [更新记录](UPDATE_NOTES.md)
-
-The configuration, data, migration, and update documents above are currently available in Chinese.
+- [Configuration and troubleshooting](CONFIGURATION.md) · [Version compatibility](docs/VERSION_COMPATIBILITY.md)
+- [Project design](DESIGN.md) · [Local colors and candidate palettes](docs/HUEBLOCKS.md)
+- [Upgrading Minecraft](docs/UPWARD_MIGRATION.md) · [Backporting](docs/DOWNWARD_MIGRATION.md)
 
 ## TODO
 
-1. Structure-block display
-2. Custom tool & command wheel
+1. Editor GUI optimization
 
 ## Credits
 
-- [LotTweaks](https://github.com/aruma256/LotTweaks): behavioral reference for color wheels, smart pick, and interaction reach.
-- [Visible Barriers](https://github.com/AmyMialeeMods/visiblebarriers): behavioral reference for invisible-block display.
-- [HueBlocks](https://github.com/1280px/hueblocks): reference for gradient functionality and historical candidate presets; colors are now calculated locally.
+- [LotTweaks](https://github.com/aruma256/LotTweaks) inspired the item wheels, smart pick and interaction reach.
+- [Visible Barriers](https://github.com/AmyMialeeMods/visiblebarriers) inspired the invisible-block display.
+- [HueBlocks](https://github.com/1280px/hueblocks) inspired the gradient workbench and provided the original candidate palettes.
 - The lovely Jiu Hu (酒狐).
 
 ## License
 
-[MIT License](LICENSE).
+[MIT License](LICENSE)
