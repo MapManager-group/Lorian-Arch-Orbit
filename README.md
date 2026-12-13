@@ -5,19 +5,21 @@
 
 中文 · [English](README_en.md)
 
-<img src="./docs/image/icon.png" width="400" alt="Lorian’s Arch Orbit">
+| 新 Logo | 旧 Logo |
+| :---: | :---: |
+| ![Lorian’s Arch Orbit 新 Logo](./docs/image/icon.png) | ![Lorian’s Arch Orbit 旧 Logo](./docs/image/icon-old.png) |
 
-Lorian’s Arch Orbit 是一款面向创造模式的建筑辅助 Mod。建造时，你可以用滚轮切换一组材料，按住中键选取周围方块，也可以用当前资源包的纹理给墙面或地板配色。
+面向创造模式建筑师、地图作者和整合包团队的建筑辅助 Mod。支持 Minecraft 26.2、26.3 和 26.4 的 Fabric 与 NeoForge 版本，主要功能均可独立开关并热重载。
 
 ## 安装与版本
 
 v1.3.0 支持以下三个 Minecraft 版本，均使用 Java 25。请按游戏版本和加载器选择对应的 JAR，放进游戏实例的 `mods` 目录。
 
-| Minecraft | 加载器 | 麦秆床修复 | Radial 联动 |
-| --- | --- | --- | --- |
-| 26.2 | Fabric、NeoForge | 此版本没有麦秆床 | 仅 Fabric |
-| 26.3 | Fabric、NeoForge | 支持 | 仅 Fabric |
-| 26.4 | Fabric、NeoForge | 支持 | 暂未启用 |
+| Minecraft | 加载器 | Radial 联动 |
+| --- | --- | --- |
+| 26.2 | Fabric、NeoForge | 仅 Fabric |
+| 26.3 | Fabric、NeoForge | 仅 Fabric |
+| 26.4 | Fabric、NeoForge | 暂未启用 |
 
 - **Fabric** 需要 [Fabric API](https://modrinth.com/mod/fabric-api) 和 [Architectury API](https://modrinth.com/mod/architectury-api)。
 - **NeoForge** 需要 [Architectury API](https://modrinth.com/mod/architectury-api)。
