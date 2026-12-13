@@ -1,109 +1,50 @@
-- ✨ feat(palette): add new gradient color options and temporary color wheel feature
-- ✨ feat(compat): add optional Radial 3.1.x integration for Minecraft 26.2
-- ✨ feat(input): arbitrate a shared R key from current palette eligibility while preserving independently bound keys
-- ✨ feat(radial): add the localized Pick Item slot mode with component-aware item parsing
-- ♻️ refactor(inventory): share creative selected-slot synchronization without `/give` permissions
-- 🏗️ build(core): establish the 0.1.0-alpha Fabric and NeoForge project foundation
-- ✨ feat(core): add the shared feature lifecycle and state management foundation
-- ✨ feat(config): add safe versioned configuration and shared YACL settings
-- ✨ feat(interaction): add shared gesture, wheel arbitration, and adaptive radial HUD foundations
-- ✨ feat(palette): add two-layer component-aware item wheels and an in-game palette editor
-- 🐛 fix(palette): prevent duplicate background blur when opening the palette editor
-- ✨ feat(palette): refine adaptive transparent wheels with immediate opening and exclusive scrolling
-- ✨ feat(palette): enlarge wheel visuals and animate directional scrolling with a 20-item recommendation
-- ✨ feat(palette): show every wheel member and redesign the editor with creative tabs, live preview, and overflow-safe member rows
-- ✨ feat(palette): add configurable built-in wood presets and animated editor interactions
-- ✨ feat(palette): add layered fallback presets for wood, color, copper, stone, and building families
-- 🐛 fix(editor): make creative-tab arrow clicks visibly respond after page changes
-- ✨ feat(palette): complete dyed material defaults with beds, banners, uncolored bases, and stone-family variants
-- ✨ feat(editor): add draggable item and group scrollbars with a taller responsive group list
-- ✨ feat(palette): add versioned clipboard and JSON sharing with previewed conflict-safe imports
-- ✨ feat(smart-pick): add component-aware adjacent, range, and context wheels while preserving vanilla short-press picking
-- 🔧 feat(config): add configurable smart-pick timing, scan limits, history weighting, and opt-in performance statistics
-- 🐛 fix(smart-pick): defer vanilla pick-key binding until client options finish initializing
-- ✨ feat(smart-pick): open the candidate wheel immediately on pick-key press without a long-press delay
-- 🐛 fix(smart-pick): use a brief intent delay so vanilla middle-click taps never flash the candidate wheel
-- 🐛 fix(smart-pick): execute vanilla pick immediately, then open the wheel only after the 100 ms hold intent
-- ✨ feat(reach): add server-authorized block reach adjustment with a hold shortcut, scroll control, and crosshair HUD
-- 🔒 feat(network): validate reach requests with protocol negotiation, permissions, rate limits, and lifecycle cleanup
-- 🐛 fix(network): prevent duplicate reach payload registration during Fabric client startup
-- 🐛 fix(reach): prevent saved values and rate limiting from causing abrupt distance jumps while scrolling
-- ✨ feat(reach): allow vanilla five-block reach and show a transparent compact distance HUD
-- 🐛 fix(reach): hot-reload server reach settings and resync capabilities to connected players
-- ✨ feat(connected-textures): repair missing connection faces for standard-state walls, beds, and doors on Fabric and NeoForge
-- ♻️ refactor(config): migrate the wall visual fix into configurable connected-texture wall, bed, and door options
-- 🐛 fix(connected-textures): reload models safely when toggled and copy source-face UVs for correctly textured connection faces
-- 🐛 fix(connected-textures): source door seam textures from the matching horizontal end face instead of a vertical side
-- 🐛 fix(connected-textures): use each bed foot's colored end texture for both halves of the repaired bed seam
-- 🛠️ ci(build): run the configured shared unit-test task in GitHub Actions before building both loader artifacts
-- ✨ feat(palette): add eight cross-material visual color groups and complete masonry, copper, cinnabar, and sulfur defaults
-- ✨ feat(invisible-blocks): add one shortcut to display barrier and light blocks with independent visibility filters
-- 🐛 fix(invisible-blocks): rebuild extracted geometry immediately, bake two-layer marker models with atlas-local sprite aliases, and report state in the action bar
-- 💄 style(invisible-blocks): use translucent stained-glass backing while preserving barrier marks and per-face light-level indicators
-- 🐛 fix(invisible-blocks): skip vanilla breaking-hit particles for empty-shape barrier and light markers to prevent client crashes
-- 🚀 release(build): prepare reproducible Fabric and NeoForge 1.0.0 artifacts with Minecraft 26.2 in their filenames
-- 💬 fix(localization): align Chinese and English UI text, simplify palette terminology, and honor the configured smart-pick hold threshold
-- 📝 docs(release): add bilingual project overviews, configuration troubleshooting, Preliminary Art Form defaults, and forward/backport guides
-- ⏸️ chore(connected-textures): defer the unreliable retained double-chest joining-face repair pending a later rendering redesign
-- ✨ feat(connected-textures): add independently configurable Nether Portal edge and End Portal non-top face repairs with pixel-exact Nether Portal UV crops
-- 🐛 fix(palette): scale wheel icons down and make the palette editor adapt to compact GUI resolutions without overlapping controls
-- 🐛 fix(editor): space the group and item columns apart and align creative-tab paging with the item scrollbar
-- ✨ feat(editor): show an additional creative category per page and add a draggable member-list scrollbar
-- 🐛 fix(editor): balance creative-tab paging controls and scroll member rows one at a time with edge auto-scroll during drag sorting
-- 🐛 fix(localization): localize the keybinding category name in the controls screen
-- ✨ feat(connected-textures): restore exposed horizontal faces between stacked straight and corner glass panes with an independent default-enabled option
-- 🐛 fix(connected-textures): restore exposed joining faces on orphaned double-chest halves without changing their block state
-- 🐛 fix(connected-textures): detect orphaned chest halves through Vanilla combine results and map cap UVs by matching face corners
-- 🐛 fix(connected-textures): replace orphan chest cap overlays with sealed Vanilla-compatible double-chest models
-- 🧪 test(connected-textures): add production chest-render counters, one-shot logs, and forced sealed-model diagnostics
-- 🐛 fix(connected-textures): render double-chest connection caps with Vanilla face UVs and opposite-half sprites
-- 🧹 chore(connected-textures): remove temporary production chest diagnostics after in-game validation
-- 🐛 fix(ui): adapt palette wheels and workbench screens to window sizes and GUI scales
-- 🐛 fix(editor): keep item browsing safe before joining a world on Minecraft 26.2
-- 🐛 fix(ui): reserve palette wheel clearance for top HUD overlays and hotbar item names
-- ✨ feat(palette): add an animated green target arrow and configurable target position
-- 🐛 fix(palette): decouple target arrow motion from wheel rotation and use a muted green triangle
-- 💄 style(palette): redraw the target marker as a dark green notched arrowhead with beveled pixel edges
-- ✨ feat(palette): add selectable Pointer and Shift indicators with Shift as the default
-- ✨ feat(editor): unify editor navigation and retain wheel drafts and gradient work across pages
-- 💄 style(editor): organize wheel actions into menus and arrange gradient settings and results with compact tabs
-- ✨ feat(gradient): add node overview, position-based replacement and locking, and matched-texture tiling previews
-- 💄 style(editor): use compact flat dropdown lists and illustrated translucent home cards with an expandable grid layout
-- 🐛 fix(editor): align dropdowns with their headers and separate pointer and keyboard highlights from current values
-- 💄 style(editor): halve home card dimensions and remove the exit button while retaining Escape confirmation
-- 💄 style(editor): simplify page selection and unify the gradient block picker with the wheel editor item grid
-- 🐛 fix(editor): exit directly with Escape and apply valid gradient counts as they are entered
-- 💄 style(editor): align footer actions, hide unnecessary node arrows, and replace block picker pages with a scrollbar
-- 🐛 fix(gradient): resolve item-specific model faces and missing texture mappings while preserving distinct face candidates
-- ✨ feat(gradient): inspect and select face textures, customize candidate exclusions, and compare retained results
-- ✨ feat(gradient): export and import gradient parameters and candidate palettes through separate JSON files or the clipboard
-- 💄 style(gradient): show translucent color nodes in rows of eight with unobscured color bars
-- ✨ feat(gradient): select block faces and texture variants directly in the picker sidebar
-- ✨ feat(palette): add default Vanilla and None indicators, unify map-green arrow colors, and refine Pointer pixels
-- 💄 style(palette): smoothly emphasize target items and align temporary wheel labels with permanent wheels
-- 💄 style(palette): enlarge Vanilla indicators with crisp two-times pixel scaling
-- ✨ feat(palette): add configurable clockwise or counterclockwise scrolling for all palette wheels and editor previews, preserving the original direction by default
-- 🐛 fix(palette): center overflow windows on the selected item so adjacent previews match actual scrolling in both directions
-- 🐛 fix(connected-textures): repair closed double-chest joining faces in Optimized Block Entities terrain models while preserving chest animation and optimization
-- 💄 style(palette): redraw Vanilla, Arrow and Pointer on a shared pixel grid with matching indicator sizes
-- 💄 style(palette): refine Arrow with a distinct arrowhead and stem and Pointer with a recognizable hand silhouette
-- 🐛 fix(palette): restore the original Vanilla map-marker pixels at exact double size instead of the rounded redraw
-- ✨ feat(migration): support Minecraft 26.3 on Fabric and NeoForge while preserving existing configuration, reach protocol, palette presets and sharing formats
-- 🐛 fix(gradient): use Minecraft 26.2 HueBlocks data when 26.3 data is unavailable, show its source and switch safely when native data becomes available
-- ✨ feat(gradient): calculate colors and discover block faces from active local resources without HueBlocks downloads
-- ✨ feat(gradient): support namespaced textures and version 2 gradient exports with version 1 import compatibility
-- 🐛 fix(radial): yield empty-hand shared keys and configure independent pick-item targets with legacy compatibility
-- ✨ feat(palette): add an unbound hold shortcut for temporary palettes
-- 🐛 fix(editor): restore custom mouse selection, right-click removal and dragging on Minecraft 26.3
-- ✨ feat(palette): add 87 new Minecraft 26.3 block items to color categories while preserving existing order
-- ✨ feat(defaults): use building-friendly gradients, Block Color Gradients primary wheels and EXPAND for new configurations
-- 💄 style(gradient): keep skipped-resource details in hover tooltips instead of the status line
-- 🐛 fix(animation): give CLOCKWISE entries uniform stagger intervals and expansion durations
-- 🐛 fix(radial): reserve shared wheel keys for nonempty main hands even when the next palette layer is missing
-- 🔖 chore(release): bump mod version to 1.2.0
-- ✨ feat(palette): show the active wheel tier and preset on a centered third HUD line
-- ✨ feat(palette): rebuild visual color presets into multiple color gradient presets
-- ⚡ feat(palette): enlarge dense wheels, reduce slot spacing
-- 💄 style(palette): draw the selected item last with stronger emphasis
-- 💬 fix(localization): complete Chinese enum labels and rename the editor setting to Palette Editor
-- 🔖 chore(release): bump mod version to 1.2.1
+# Lorian’s Arch Orbit · Update Notes
+
+## v1.3.0 · Minecraft 26.2, 26.3 and 26.4
+
+- ✨ feat(migration) Add Minecraft 26.4 builds for Fabric and NeoForge. Adapt the wheel and gradient editors to the new rendering and mouse coordinate APIs.
+- ✨ feat(invisible-blocks) Show structure voids with a translucent magenta marker. Press `V` to toggle markers and use the **Behavior** tab in the YACL settings to choose each block type independently. The action bar lists the enabled types.
+- 🐛 fix(connected-textures) On 26.3 and 26.4, fill the transparent end of an isolated straw bed head and align both exposed ends with the straw base. Preserve visible end textures supplied by resource packs.
+- 🐛 fix(gradient) Restore candidates in the default **Building blocks** palette and recognize the legacy `build` identifier in imported recipes and candidate sets.
+- ✨ feat(palette) On 26.4, include all 25 new blocks in **Block Types**, **Block Families**, **Color Gradients** and **All local candidates**. Support side textures for ice crystals and icicles. Add the `Flurry` music disc to the disc group.
+- 🔧 chore(compat) Bring the v1.2.1 wheel and localization updates to 26.2. Optional Radial integration remains available on Fabric for 26.2 and 26.3 only.
+- 📝 docs(guides) Refresh the Chinese and English guides and screenshots, including local color matching and version-specific features.
+
+## v1.2.1 · Minecraft 26.3
+
+- ✨ feat(palette) Rename **Block Color Gradients** to **Color Gradients** and reorganize the built-in preset into 39 groups covering colors, shapes and uses.
+- 💄 style(palette) Show the wheel tier and preset on a third line below the crosshair. Expand dense wheels, reduce spacing and draw the selected item on top of its neighbors.
+- 💬 fix(localization) Translate wheel animations, indicator styles and smart pick modes into Chinese. Rename the editor setting to **Palette editor**.
+
+## v1.2.0 · Minecraft 26.2 and 26.3
+
+- ✨ feat(migration) Add Minecraft 26.3 builds for both loaders, include 87 new block items in the color preset and restore editor selection, right-click removal and drag sorting on 26.3.
+- ✨ feat(gradient) Replace HueBlocks downloads with local color calculation from active block states, models and textures. Account for resource pack overrides, transparency and animation timing. Cache results and refresh them on resource reload.
+- 🐛 fix(gradient) Keep the colors of missing block stops after a resource change, flag missing locks and invalidate stale results. Export recipes and candidate sets in format 2 with full texture IDs and retain format 1 import support.
+- ✨ feat(defaults) Set **Building blocks**, **Block Color Gradients** and `EXPAND` as the defaults for new gradients, primary wheels and wheel animations. Preserve existing settings and smooth out sequential wheel animation.
+- ✨ feat(palette) Add a separate, initially unbound key to hold open the temporary wheel, even with an empty hand.
+- 🐛 fix(radial) On Fabric, reserve a shared key for the wheel when the main hand holds an item and yield to Radial when empty. Separate the **Pick Item** target from its icon, keep old slots working and fix the blank editor with Radial 3.2 on 26.2.
+
+## v1.1.0 · Minecraft 26.2
+
+- ✨ feat(gradient) Introduce the HueBlocks-based gradient builder with multiple stops, OkLAB and RGB matching, face and texture selection, candidate filters, locked results, texture tiling and comparison. Share recipes and candidate sets through JSON or the clipboard.
+- ✨ feat(palette) Apply gradients to the creative inventory, a permanent group or a temporary wheel that preserves repeated entries. Triple-tap `R` and hold the third press to open the temporary wheel.
+- ✨ feat(editor) Open both editors from `P`, retain drafts and previews across pages and warn about unsaved changes. Adapt layouts to GUI scale and keep every wheel item accessible by scrolling.
+- 💄 style(palette) Add configurable target positions, rotation directions and indicator styles. Center large wheel previews on the selected item so adjacent entries match scrolling.
+- ✨ feat(compat) Add optional Radial integration on Fabric, including a shared shortcut and the component-aware **Pick Item** slot mode.
+- 🐛 fix(connected-textures) Repair exposed faces on stacked glass panes and remaining halves of double chests. Preserve chest animations and support closed chests rendered by Optimized Block Entities.
+- 📝 docs(guides) Add illustrated wheel and gradient guides in Chinese and English and update the mod icon.
+
+## v1.0.1 · Minecraft 26.2
+
+- 🐛 fix(editor) Prevent overlapping controls in compact layouts, realign creative tabs and add a draggable member scrollbar with automatic scrolling while reordering.
+- 💬 fix(localization) Correct the keybinding category name in the controls screen.
+
+## v1.0.0 · Minecraft 26.2
+
+- ✨ feat(palette) Release the two-layer item wheel on Fabric and NeoForge with built-in presets, an in-game editor, live previews and group sharing through the clipboard or JSON files.
+- ✨ feat(smart-pick) Keep vanilla middle-click picking and offer adjacent, range and context wheels on hold.
+- ✨ feat(reach) Add server-authorized block reach adjustment with `G` and the scroll wheel, a distance display and server-side permission checks.
+- ✨ feat(connected-textures) Fill exposed faces on walls, beds, doors, extended pistons and Nether and End portals.
+- ✨ feat(invisible-blocks) Toggle barriers and light blocks with `V`, with separate filters and visible light levels.
+- ✨ feat(config) Add configurable shortcuts, optional YACL settings, configuration backups and live reloading.

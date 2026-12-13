@@ -2,146 +2,121 @@
 
 [Back to README](../README_en.md) · [Color Wheel Guide](PALETTE_GUIDE_en.md) · [中文](GRADIENT_GUIDE.md)
 
-Want a light-to-dark transition for a wall without searching the inventory block by block? Generate a set of blocks in the gradient editor, then fine-tune it to suit your build.
+For a wall that fades from light to dark, try sandstone at one end and deepslate at the other. The workbench can find materials for the positions in between. This example uses an eight-block wall.
 
-Press `P` to open the editor home and choose **Gradient Editor**. Settings appear on the left and results on the right; smaller windows use **Settings / Results** tabs.
+## Generate your first gradient
 
-## Generate Your First Gradient
+1. In Creative mode, press `P` and choose **Gradient workbench**. The client reads game textures and active resource packs locally, even offline. Wait for the texture, block and candidate counts at the top. If the calculation fails, click **Recalculate**.
+2. Keep the default **Building blocks** set and `OkLAB`. Change the face filter to **Sides**. In a small window, scroll down in **Settings** to find these controls.
+3. Select the first color node, click **Pick block** and search for sandstone. Select sandstone, choose a side face in the right panel and click **Use texture**. Set **Qty** to `8` for this node.
+4. Select the second node and choose a side face of deepslate the same way. The last node has no quantity field.
+5. Click **Generate**. The result has eight positions. The default sequence view may show fewer tiles if consecutive positions use the same material.
+6. Select **Temporary wheel** at the bottom and click **Apply**. Return to the game, tap `R` three times and hold the third press. Scroll to switch materials. You can also assign a dedicated key to **Temporary Palette (hold)** in Controls.
 
-1. Wait for the data-ready message at the top. The first use needs a download; click **Refresh data** to retry if it fails
-2. Select the first color stop, use **Choose block** to pick a light block such as sandstone, and select the face you want on the right
-3. Select the second stop and choose a dark block such as deepslate in the same way
-4. Return to the first stop, set **Count** to `8`, and keep the default `OkLAB` setting
-5. For a wall, select the **Sides** filter, then click **Generate gradient**
-6. Choose **Temporary wheel** as the application target and click **Apply**. Exit the editor, quickly triple-tap `R`, and hold the third press to switch between these blocks
+![Color nodes, filters and generated blocks](image/渐变生成示例.png)
 
-You can choose different blocks or enter colors directly. Opening the temporary wheel and applying results to inventory require Creative mode.
+The screenshots in this guide use the default resources in Minecraft 26.4. Your game version, resource packs and filters can change the candidate count and the materials you see.
 
-![Generated gradient](image/渐变生成示例.png)
+## Set color nodes
 
-## Set Up Color Stops
+Each node specifies a color along the gradient. Sample a texture with **Pick block** or **Held block**, or enter a six-digit hex color such as `E0C9A2` or `#E0C9A2`.
 
-Stops determine which colors the gradient passes through. You need at least 2 and can use up to 16. Click a stop to edit it; the line at its bottom shows its color.
+**Qty** is the length of the segment from this node to the next, including both endpoints. Enter 2–128 positions. Adjacent segments share a node. For example, three nodes with two eight-block segments produce `8 + 8 - 1 = 15` positions. One block type can appear several times.
 
-- **Color**: enter a six-digit hexadecimal color such as `E0C9A2`, with or without `#`
-- **Use held / Choose block**: take the color from a specific block's matching texture
-- **Count**: the number of positions from this stop to the next, including both endpoints. Valid values are 2–128 and take effect as you type
-- The last stop has no following segment, so it does not need a count
+- Use **Add** and **Remove** to set up 2–16 nodes.
+- Use **Move earlier** and **Move later** to change their order. Each node takes its quantity with it.
+- **Reverse** swaps the endpoints and reverses the segment lengths.
 
-Two stops with a count of `8` produce 8 positions. Three stops with both segment counts set to `8` produce `8 + 8 - 1 = 15` positions because the middle endpoint is shared.
+If you have locked positions, the workbench asks before clearing them when you add, remove, move or reverse nodes, or change a segment length. Cancel to keep your previous settings and locks.
 
-This is a **position count**, not the number of distinct blocks. Similar target colors may match the same block, so repeated blocks are normal.
+## Choose a block face
 
-### Reorder Stops
+In **Pick block**, search by item name, registry ID or texture filename. The grid shows the textures used for matching by default. Switch to **Item icons** for the inventory view.
 
-- **Add stop / Remove stop**: add or remove a stop
-- **Move stop earlier / later**: move the selected stop along with its outgoing segment count
-- **Reverse**: reverse the entire gradient and its segment lengths
+1. Click a block or select it with `Enter` to preview its textures on the right.
+2. Choose the top, bottom or a particular side. If several textures are available for a face, click the numbered **Texture** button to cycle through them.
+3. Check the color and placement information and click **Use texture**.
 
-If results are locked, adding, removing, moving, or reversing stops, or changing segment counts, asks you to clear the locks first. Canceling preserves the original parameters and locks.
+![Selecting a block face and texture in the right panel](image/选择方块示例.png)
 
-## Choose a Block and Face
+The face determines which texture supplies the color. Place the block in the world according to the placement information in the preview. If you can preview a texture but can’t select it, check whether it has color data and whether your current filters allow it.
 
-The **Choose block** page has a scrollable grid searchable by name, registry ID, or texture filename. It shows matching textures by default; you can switch to item icons.
+## Filter the candidates
 
-1. Click a block to preview it on the right
-2. Select its top, bottom, east, west, south, or north face. If a direction has multiple available textures, use the arrow buttons to cycle through them
-3. Check the texture, color, and placement properties, then click **Use this face**
+The workbench selects the closest color from the eligible block textures. New gradients default to **Building blocks**. Imported plans keep their saved block set.
 
-Face selection happens directly in the right panel without opening another page. Textures without color data, or excluded by the current filters, can be previewed but cannot be used for the current match.
-
-![Block and face selection](image/选择方块示例.png)
-
-Selecting a face chooses the texture used for color matching. It **does not change the orientation of blocks in the world**; place them in the required orientation yourself.
-
-## Limit the Candidates
-
-- **Color space**: `OkLAB` matches perceptual colors, while `RGB` matches color channels. Generate with each and compare the results
-- **Facing**: try sides for walls or top faces for floors, or choose a specific direction
-- **Candidate source**: use all local candidates, a local preset, or a wheel group you select
-- **Edit candidate palette**: exclude unwanted candidates; a red line marks excluded entries. Search and batch actions are available
-
-“Current group” remembers the layer and group you explicitly selected. Choosing another group in the wheel editor does not silently change it. If that group is deleted, select a new one.
-
-Changing parameters keeps the old result visible but marks it as needing regeneration. Click **Generate gradient** before applying it again.
-
-## Fine-Tune Individual Results
-
-Click a position in the generated sequence to open its inspector, where you can see the current block, target color, and lock state.
-
-- Choose from the 8 closest alternatives by color distance, or use **Search more**
-- Replacing a result automatically locks its position. Regeneration updates unlocked positions and preserves valid locks
-- Unlock a position to let it be matched again
-- **Set as color stop** uses a result as a stop; **Inspect faces** lets you examine its other face textures
-
-Locks belong to positions in the complete sequence. Two positions containing the same block can be changed independently. Editing shows all repeated positions so you can identify exactly which one you are changing.
-
-Color and color-space changes preserve locks. If a new filter excludes a locked block, a conflict is shown; replace or unlock it before generating or applying.
-
-## Tiling and Comparison
-
-### Tiled Textures
-
-Switch the results view to **Tiled textures** to see the actual textures laid out without gaps.
-
-- Use the **View** menu to choose horizontal or vertical direction and a tile size of `16`, `24`, or `32`
-- The gradient axis keeps the complete order and repeated positions; the other axis repeats four tiles. Scroll to see results beyond the visible area
-- The normal block sequence can hide consecutive repeats for browsing; this does not remove generated positions
-
-![Tiled texture preview](image/纹理平铺示例.png)
-
-Tiling and color matching both use active resource-pack textures; representative colors are calculated locally. It does not simulate scene lighting, biome tinting, or complete block models. Try the blocks in your build before settling on a result.
-
-### Keep a Result for Comparison
-
-1. Generate a result and choose **Keep current result for comparison** from the **View** menu
-2. Change stops or filters and generate again
-3. Choose **Compare results** to view both versions
-
-The retained result does not change when you edit parameters. Keeping another result replaces the snapshot, which is not retained after exiting the editor.
-
-## Apply Results
-
-Choose an application target at the bottom, then click **Apply** at the bottom right.
-
-| Target | Behavior and limits |
+| Goal | What to do |
 | --- | --- |
-| Temporary wheel | Keeps the complete order and repeated positions; clears on game restart. Open it in Creative mode with a triple-tap of `R`, holding the third press |
-| Inventory | Creative mode only, up to 36 positions. Fills the hotbar first, then the main inventory; results exceeding capacity are not truncated and applied |
-| New permanent group | Deduplicates by item ID and creates a wheel draft. Requires at least two distinct items, followed by a save in the wheel editor |
-| Replace group | Replaces the draft of an explicitly selected group. Also requires at least two distinct items and a manual save |
+| Match a wall or floor | Choose **Sides** for walls or **Top** for floors. You can also specify a compass direction |
+| Find more materials | Choose **All local candidates**, then narrow the results. With default Minecraft 26.4 resources, this includes all 25 new blocks |
+| Use a preselected set of materials | Choose **Current wheel group** and select a primary or secondary group. Switching editor pages keeps this choice. Select another group if you delete the original |
+| Exclude a texture | Open **Edit candidates** in the block set menu. Click an entry to exclude it. A red line marks exclusions. Search to exclude matches in bulk, or click **Include all** |
+| Compare matching methods | `OkLAB` approximates perceived color differences. `RGB` compares red, green and blue channels. Generate a result with each and compare them |
 
-Permanent groups deduplicate items: different faces of the same block do not become separate members, and preview orientations are not saved as world block states.
+A candidate combines an item with a texture, so a single block can contribute multiple candidates. Hover over the status line for skipped resources and reasons. Tinted faces, special renderers and models the client can’t resolve may have no usable textures.
 
-### Restore Your Original Items
+## Refine a position
 
-After applying to inventory or replacing held items through the temporary wheel, use **Restore items** at the bottom left.
+Click any position in the result to see its target color and up to eight close alternatives. Click **Find more** to browse further options, or **Inspect faces** to check the available textures.
 
-- Only slots overwritten by these operations are restored, with original counts and components
-- Repeated applications keep the backup from before the first overwrite, rather than treating the previous gradient as your original items
-- Backups last only for the current player session and clear after restoration. They cannot be used after disconnecting or changing player instances
+Choosing a replacement locks that position. When you generate again, the locked block stays in place and the other positions update. If the same block appears several times, you can edit each occurrence separately. Click **Unlock** to allow automatic matching again, or **Use as node** to set the selected color node from that position.
 
-Normal primary and secondary wheel switches are not included in this backup.
+Changing a color or color space keeps the locks. If new filters or resource packs exclude a locked block, replace or unlock it before generating again. After a settings change, you can still see the old result, but you need to generate again before applying the new settings.
 
-## Save Parameters for Later
+## Preview and compare
 
-Under **Plans & palettes**, copy JSON, save a new file, or import from a file or the clipboard.
+### Texture tiles
 
-- **Gradient parameters**: saves stop colors, block texture references, segment counts, color space, filters, and related settings, so you can reuse a gradient setup
-- **Candidate palette**: saves only filters and exclusions, for reusing a limited selection of materials
-- Files live in `config/lorian_arch_orbit/gradient-plans/`
+Switch from **Block sequence** to **Texture tiles** in the results panel. The preview keeps the full sequence and repeats it four times across the gradient. Under **View**, choose a horizontal or vertical layout and tile size 16, 24 or 32. Scroll or use the arrow keys to see the rest of the preview.
 
-Generated results, positional locks, application targets, and comparison snapshots are not included. Importing gradient parameters asks to replace the current parameters and clear old results and locks. Importing a candidate palette keeps stops and locks but requires regeneration.
+To recreate the example below, use sandstone, terracotta, red terracotta and nether bricks as your four nodes. Set each segment to `7`. The three segments share two endpoints, so each row has `7 × 3 − 2 = 19` blocks.
 
-## Leaving the Editor and Understanding the Data
+![Checking material transitions with tiled textures](image/纹理平铺示例.png)
 
-- The top-right menu switches to the wheel editor; **Back** at the bottom right returns to the editor home. Switching pages within a session preserves parameters
-- `Esc` exits the editor directly. An open menu closes first; unapplied gradients or unsaved wheel drafts trigger a confirmation
-- Applying the current gradient clears its unapplied-change warning, but a permanent wheel draft created by the application still needs **Save**
-- The editor does not automatically save the whole session. Export parameters explicitly if you want to reuse them later
+The preview uses textures from your active resource packs. It does not simulate lighting, biome tinting or full block models. Try a row of blocks in the actual build to see the effect.
 
-The candidate count is not Minecraft's total block count. Only supported standard model faces with valid textures participate in matching. Tinted faces and special renderers are skipped. Different faces of one block may contribute multiple candidates, and facing, palette, and custom exclusions further affect the count.
+The sequence view hides consecutive positions with the same item and texture by default. Turn off **Hide repeats** under **View** to see each one. Tiling, refinement, the temporary wheel and inventory keep every position.
 
-The client scans active resources and calculates colors at startup and on resource reload, without downloading data. Regenerate results after changing packs; Recalculate retries the current resources. Gradient and candidate-palette exports use format 2, with format 1 import compatibility; older mod versions cannot read format 2. See [HueBlocks Data and Preset Optimization](HUEBLOCKS.md) and [Configuration and Troubleshooting](../CONFIGURATION.md), both in Chinese, for more details.
+### Compare two results
 
-Since v1.2.0, new gradients default to the building-friendly block palette; imported recipes retain their own selection. The status line shows coverage and essential warnings. Hover for full skipped-resource details, even when the line fits without truncation.
+1. Generate the first result and choose **View → Keep result for comparison**.
+2. Change the colors, filters or matching method and generate again.
+3. Choose **View → Compare results** to scroll through both results together.
+
+Keeping another result replaces the previous comparison. Closing the entire editor clears it.
+
+## Apply the result
+
+Choose the target at the bottom and click **Apply** at the lower right.
+
+| Target | What happens |
+| --- | --- |
+| Temporary wheel | Keeps the complete sequence, including repeats. Use the triple-press gesture in Creative mode. Restarting the game clears the wheel |
+| Inventory | Creative mode only. Replaces items starting with the first hotbar slot. The first nine positions fill the hotbar and the rest go into the main inventory. For more than 36 positions, use the temporary wheel |
+| New group | Creates a draft with duplicate item IDs removed. You need at least two distinct items. Click **Save** when you return to the palette editor |
+| Replace group | Replaces the members of the selected group. The same rules for removing duplicates and saving apply |
+
+Permanent groups store items. Different faces of the same block become one member, and the placement direction is not saved.
+
+### Restore your items
+
+After switching items with the temporary wheel or applying a gradient to inventory, open the gradient workbench and click **Restore items** at the lower left. Each affected slot returns to its state before the first change, including counts and components. Applying several gradients keeps that first backup for each slot.
+
+**Restoring replaces the current contents of those slots.** Move anything you added there if you want to keep it. Restoration clears the backup. The backup also expires when you disconnect or switch players. Ordinary primary and secondary wheel selections do not create backups.
+
+## Save settings for later
+
+Open **Plans & palettes**, choose **Export gradient** or **Export palette**, then choose **Copy JSON** or **Save JSON file**. Files go in your game instance’s `config/lorian_arch_orbit/gradient-plans/` directory. Use **Load file** or **Import clipboard** from the same menu to load them later.
+
+| Export | Saved data | On import |
+| --- | --- | --- |
+| Gradient | Node colors and textures, segment lengths, color space, block set, face filter and exclusions | After confirmation, replaces settings and clears results and locks. Missing block nodes keep their saved colors |
+| Palette | Filters and exclusions | Keeps nodes and locks. Generate again before applying |
+
+Neither file includes generated results, position locks, the application target or the comparison. If a plan references a missing group or preset, restore that source first. To send someone your chosen items, save them as a permanent group and follow the [wheel sharing instructions](PALETTE_GUIDE_en.md#share-and-import).
+
+## Close the editor and reload data
+
+The upper-right menu switches to the palette editor. **Back** at the lower right returns to the editor home page. Both keep the current settings. Press `Esc` to close an open menu or exit the editor. Unapplied gradients and unsaved groups trigger a confirmation. To continue adjusting a gradient later, export its settings before leaving, even if you clicked **Apply**.
+
+The client reads textures on startup and resource reload. Generate again after changing resource packs. Plans export in format 2 and import in formats 1 and 2. For more details, see [Local colors and candidate palettes](HUEBLOCKS.md) and [Configuration and troubleshooting](../CONFIGURATION.md), both in Chinese.

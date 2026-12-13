@@ -2,107 +2,105 @@
 
 [Back to README](../README_en.md) · [Gradient Guide](GRADIENT_GUIDE_en.md) · [中文](PALETTE_GUIDE.md)
 
-Put blocks you often use together in one group, then switch between them with the scroll wheel while building instead of reopening your inventory.
+## Try the wheel
 
-## Try It First
+1. Enter **Creative mode** and hold **red concrete** in your main hand.
+2. Hold `R` to see the default primary wheel with other red materials. Scroll to switch items and release `R` to continue building.
+3. Select red concrete again. Tap `R` twice and hold the second press. Check the wheel name and preset below the crosshair to compare the two selections.
 
-1. Enter **Creative mode** and hold a block included in a wheel group, such as an oak log
-2. Hold `R` to open the primary wheel, then scroll to switch items
-3. Release `R` when you reach the block you want, and keep building
+**Scrolling immediately replaces the item in your selected hotbar slot.** The primary and secondary wheels do not back up items, so start with a slot you can overwrite.
 
-Scrolling immediately replaces the item in the selected hotbar slot. No extra click is needed. All keys below are defaults and can be changed in Minecraft's Controls settings.
+![Opening the primary wheel with red concrete](image/物品色轮示意.png)
 
-![Color wheel](image/物品色轮示意.png)
+Below the crosshair, the three lines show the item name, your position in the group and the active wheel with its preset. If a large group only partly fits on screen, keep scrolling to reach the remaining items.
 
-The three centered lines under the crosshair show the item name, `current / total · scroll to browse`, and the active tier with its preset, such as `Primary wheel (Color Gradients)`. The temporary wheel only shows `Temporary wheel`.
+## Primary, secondary and temporary wheels
 
-## Primary, Secondary, and Temporary Wheels
-
-| Wheel | How to open it | Use |
+| Wheel | Default gesture | Source |
 | --- | --- | --- |
-| Primary | Hold `R` | Your usual group of blocks |
-| Secondary | Quickly press `R` twice, holding the second press | Another grouping for the same held block |
-| Temporary | Quickly press `R` three times, holding the third press | The complete result from the gradient editor |
+| Primary | Hold `R` | A primary group matching the held item. Defaults to **Color Gradients** |
+| Secondary | Tap `R` twice and hold the second press | A secondary group matching the held item. Defaults to **Block Families** |
+| Temporary | Tap `R` three times and hold the third press | The result you applied to the temporary wheel in the [gradient workbench](GRADIENT_GUIDE_en.md) |
 
-- Primary and secondary wheels find a group using the **currently held item**; the group needs at least two valid, distinct members
-- Each layer can use a **Block Types, Block Families, or Color Gradients** preset. Color Gradients contains multiple color gradient presets, or you can use your own groups from the editor
-- Generate and apply a temporary wheel in the gradient editor first. It can then open even with an empty hand, preserves repeated positions, and clears when the game restarts
+Primary and secondary groups need at least two distinct, valid members. The temporary wheel works with an empty hand, preserves repeated blocks and clears when you restart the game. For direct access, bind **Temporary Palette (hold)** in Minecraft’s Controls menu to a different key from the regular wheel. It starts unbound.
 
-Wheels expand within the screen's safe area and reduce slot spacing to fit more members. If the count still exceeds the geometric capacity, a “position / total” counter appears. Keep scrolling to access the rest; a smaller window does not remove any members.
+### Choose a preset
 
-## Edit Your Own Wheel
+With YACL installed, press `O` and open **Behavior** to set **Default primary wheel** and **Default secondary wheel** independently. Switching presets preserves your custom groups.
 
-Press `P` to open the editor home, then choose **Color Wheel Editor**.
+| Preset | Use it to |
+| --- | --- |
+| Block Types | Change materials while keeping the shape, such as stairs, slabs or walls |
+| Block Families | Switch between parts of the same material family |
+| Color Gradients | Browse similar colors. The 39 groups also include items organized by shape or use |
 
-At normal window sizes, the columns are **groups, item browser, wheel preview, and members**, from left to right. Small windows use matching tabs with the same functions.
+All three presets include the 25 new blocks in 26.4. For instance, hold snow brick stairs to browse other stairs in **Block Types** or snow and snow bricks in **Block Families**. The new Flurry disc is in the music disc group under **Color Gradients**.
 
-![Color wheel editor](image/色轮编辑器示例.png)
+## Edit your own wheels
 
-### Create a Group
+Press `P` in a world and open **Palette editor**. From left to right, the panels show groups, items, a wheel preview and members. In a small window, use the tabs to switch panels.
 
-1. Choose **Primary** or **Secondary** at the top left
-2. Click **New** above the group list and enter a group name on the right
-3. Click items in the browser to add them; use categories or search to find what you need
-4. Reorder the members on the right and check the wheel preview in the middle
-5. Click **Save** at the bottom right; the editor stays open after a successful save
+![Groups, items, the wheel preview and members](image/色轮编辑器示例.png)
 
-**Drag to reorder** members and **right-click to remove** them. To preserve a held item's custom name and other components, use **Add held item (full components)**.
+### Create a group
 
-### Manage Groups
+1. Choose **Primary wheel** or **Secondary wheel** at the upper left. Click **New** above the group list.
+2. Give the group a name such as “Facade” above the members list. Search the item list by name or registry ID. Left-click sandstone, smooth sandstone and cut sandstone to add them.
+3. Drag members to reorder them. Right-click to remove one. Check the preview and click **Save** at the lower right. This saves changes to both wheels.
+4. Close the editor, hold any material you added and use the gesture for the wheel you edited.
 
-- Use the **Actions** menu above the group list to copy or delete the current group
-- **Undo** at the bottom left reverses draft edits
-- **File → Restore default groups** affects every group in both layers and asks for confirmation
+`Shift` + left-click an item in the browser to set the group icon without adding a member. To preserve a custom name or other components, choose **Add held item (exact components)**. The wheel looks for exact component matches before matching by item ID. If several groups on the same wheel match in the same way, the first one wins.
 
-Changes remain in the draft until you click **Save**. Restoring defaults also needs a save before it takes effect.
+### Manage groups
 
-## Share and Import
+| Action | Result |
+| --- | --- |
+| **Actions → Copy** | Make a copy you can edit separately |
+| **Actions → Delete** | Remove a custom group or restore the default members of a built-in group |
+| **Undo** | Revert the last edit to the draft |
+| **File → Restore defaults** | After confirmation, reset all groups on both wheels to the selected presets |
 
-- Open **File → Share**, select the groups, enter a name, then copy a share code or export JSON
-- Copy a share code to the clipboard or place a JSON file in the share folder, then open **File → Import**. Select a bundle and check its group count and missing-member information
-- Choose a conflict policy: **Keep both**, **Replace existing**, or **Skip import**, then confirm the import
-- Imported groups enter the draft first; review them and click **Save**
+Click **Save** to write these changes. Export any custom groups you want to keep before restoring all defaults.
 
-Share files live in `config/lorian_arch_orbit/palette-shares/` inside the game directory. These contain wheel groups; gradient stops and filters are exported separately from the gradient editor.
+## Share and import
 
-## Adjust the Display
+### Send groups to someone else
 
-Press `O` to open the configuration screen and adjust wheel preferences:
+Open **File → Share** and select custom or modified groups. `P` indicates a primary group and `S` a secondary group. Name the package and choose **Copy share code** or **Export JSON**. To share the steps used to generate a gradient, export its settings separately in the gradient workbench.
 
-- **Target item position**: bottom, top, left, or right; bottom by default
-- **Wheel rotation direction**: clockwise or counterclockwise when scrolling up; scrolling down reverses it. Clockwise is the default and keeps the original behavior
-- **Arrow style**: `Vanilla`, `Arrow`, `Pointer`, or `None`; defaults to `Vanilla`, while `None` hides the arrow
-- Wheels and editor screens adapt to window size and GUI scale. Crowded wheels expand and reduce slot spacing, with all members still accessible by scrolling
+### Import a package
 
-The indicator points to the target item. The selected block is drawn last with about 14% extra scale, so neighboring items cannot cover it; no outline is used. The indicator's own animation is independent of wheel rotation.
+1. Copy the share code to your clipboard or place the JSON file in `config/lorian_arch_orbit/palette-shares/` in your game instance.
+2. Open **File → Import**. Select the package and check the group count and missing members. Click **Refresh** if you just added the file.
+3. If a group ID already exists on the same wheel, choose **keep both**, **replace** or **skip**. Click **Import**.
+4. Review the imported groups in the draft and click **Save**.
 
-## Back, Switch Pages, and Exit
+## Customize the display
 
-- The page menu at the top right switches to the **Gradient Editor**; **Back** at the bottom right returns to the editor home
-- Switching pages or returning home retains the draft, search, and editing state without saving automatically
-- Press `Esc` in either editor to exit directly. An open menu closes first; unsaved or unapplied changes trigger a confirmation
+Press `O` and open **Behavior**. The primary, secondary and temporary wheels and the editor preview share these settings.
 
-Unsaved drafts are not retained after leaving the editor entirely. The temporary wheel and gradient inventory backup have separate lifetimes and are not cleared just by closing the editor.
+- **Target item position** places the selected item at the bottom by default. You can also choose the top, left or right. The selected item appears slightly larger.
+- **Wheel rotation direction** sets the direction when scrolling up. The default is clockwise. Reversing it keeps the saved member order.
+- **Indicator style** offers Vanilla, Arrow, Pointer and None. With the indicator hidden, the selected item still appears larger.
+- **Palette animation** defaults to Expand. Choose Clockwise to reveal the items in order or Off to disable the animation.
 
-## If the Wheel Does Not Open
+## Switch pages and exit
 
-- Check that you are in Creative mode and have enabled the mod and the relevant wheel feature
-- Primary and secondary wheels require a held item that matches a group with at least two valid, distinct members; a temporary wheel needs an applied gradient result first
-- Double- and triple-taps must be quick, with the final press held down
-- Check for key conflicts. On Fabric, when sharing a key with Radial, an enabled palette feature reserves the shared key whenever the main hand is nonempty, even without a matching group
+Use the upper-right menu to switch to the gradient workbench, or **Back** at the lower right to return to the editor home page. Both keep your draft and search. Press `Esc` to close an open menu or exit the editor. You’ll be asked to confirm before discarding unsaved groups or unapplied gradients.
 
-See [Configuration and Troubleshooting](../CONFIGURATION.md) (Chinese) for more details.
+## If the wheel won’t open
+
+- Enter Creative mode and check **Features → Palette wheel**. For primary and secondary wheels, make sure the item in your main hand belongs to a valid group on that wheel.
+- If you keep getting the primary wheel, make the first taps shorter. Press again within 250 ms of releasing the key and hold the final press.
+- For the temporary wheel, select **Temporary wheel** and click **Apply** in the gradient workbench. Generating a preview alone won’t update the wheel.
+- Search for `Lorian’s Arch Orbit` in Controls and check for conflicts with other mods.
 
 ### Radial shared keys and target items
 
-On Fabric, an empty-hand press of a shared wheel key is passed to Radial even when a temporary palette exists. A nonempty main hand reserves the shared key regardless of the next gesture layer. Once Radial opens, its screen interrupts the multi-press chain. Bind **Temporary Palette (hold)** to a separate key in Controls to access the temporary palette directly; it is unbound by default and must differ from the regular palette key. Release the key to close the wheel. The existing triple-press gesture remains available without that conflict.
+Radial integration is available on Fabric for Minecraft 26.2 and 26.3. All three built-in wheels also work on 26.4 and NeoForge without Radial.
 
-Radial's **Pick Item** action has a separate target item field, a selector and a **Use held item** button (including components). Its icon can be configured independently. An empty target retains compatibility with old slots by using the icon item; an invalid non-empty target is rejected instead of falling back. The action remains Creative-only.
+When the regular wheel shares a key with Radial and the palette feature is enabled, **a nonempty main hand reserves the key for this mod**. This applies even without a matching group or outside Creative mode. The offhand has no effect. With an empty main hand, Radial takes the key and its screen interrupts the multi-press gesture. For empty-hand access to the temporary wheel, give it a dedicated key. You can also bind Radial and the regular wheel separately.
 
-## v1.2.1 defaults
+Radial’s **Pick Item** action lets you configure the target independently of the icon. Click **Select item** to browse, or **Use held item** to copy the held stack with its components. A blank target uses the icon item. An invalid nonempty target blocks the action. Pick Item only works in Creative mode.
 
-New configurations and Restore Defaults use the **Color Gradients** primary preset (multiple color gradient presets) and the `EXPAND` animation. The secondary preset remains **Block Families**. Existing settings and custom groups are preserved. `CLOCKWISE` reveals entries in sequence with equal expansion durations.
-
-The third centered line shows the active tier and preset. Large-wheel capacity is derived from radius and slot spacing.
-
-When the palette feature is enabled and shares its regular shortcut with Radial, only an empty main hand yields to Radial. Missing layers on repeated presses do not open Radial. This arbitration also applies outside Creative mode; the offhand does not affect it. Separate Radial shortcuts and a disabled palette feature remain unaffected.
+See [Configuration and troubleshooting](../CONFIGURATION.md) for more settings in Chinese.
