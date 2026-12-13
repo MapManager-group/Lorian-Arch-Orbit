@@ -7,12 +7,12 @@ import com.davidblackcn.lorianarchorbit.palette.hueblocks.GradientWorkbench;
 import com.davidblackcn.lorianarchorbit.palette.hueblocks.HueBlocksData;
 import com.davidblackcn.lorianarchorbit.palette.hueblocks.HueGradient;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.network.chat.Component;
@@ -216,7 +216,7 @@ final class HueGradientScreen extends WorkbenchScreen {
     private Component paletteName(String name) {
         return switch (name) {
             case "Default (opaque only)" -> text("palette.opaque");
-            case "Build-friendly blocks" -> text("palette.build");
+            case GradientWorkbench.BUILD_PALETTE -> text("palette.build");
             case "Grayscale blocks" -> text("palette.gray");
             case "Overworld natural blocks" -> text("palette.overworld");
             case "Nether + End blocks" -> text("palette.dimensions");
@@ -411,7 +411,7 @@ final class HueGradientScreen extends WorkbenchScreen {
             for (int cross = tile.firstCross(); cross < tile.lastCross(); cross++) {
                 int along = i * cell - tile.offset(), across = cross * cell - tile.crossOffset();
                 int x = l.resultLeft() + (vertical ? across : along), y = l.previewTop() + (vertical ? along : across);
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, cell, cell);
+                graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, cell, cell);
                 if (inside(mx, my, x, y, cell, cell)) {
                     if (sprite.contents().name().equals(net.minecraft.client.renderer.texture.MissingTextureAtlasSprite.getLocation()))
                         graphics.setTooltipForNextFrame(font, work("missing_texture"), mx, my);

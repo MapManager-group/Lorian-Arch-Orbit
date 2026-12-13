@@ -47,6 +47,7 @@ public final class ClientConfigDraftTest {
         draft.setFixChests(false);
         draft.setInvisibleBlocksVisible(true);
         draft.setShowLightBlocks(false);
+        draft.setShowStructureVoids(false);
 
         assertTrue(manager.save(draft).successful());
         assertFalse(manager.client().featureEnabled("palette_wheel"));
@@ -59,6 +60,7 @@ public final class ClientConfigDraftTest {
         assertTrue(manager.client().invisibleBlocksVisible());
         assertTrue(manager.client().showBarriers());
         assertFalse(manager.client().showLightBlocks());
+        assertFalse(manager.client().showStructureVoids());
 
         ClientConfigDraft reset = new ClientConfigDraft(manager.client());
         reset.restoreDefaults();
@@ -73,5 +75,6 @@ public final class ClientConfigDraftTest {
         assertFalse(manager.client().invisibleBlocksVisible());
         assertTrue(manager.client().showBarriers());
         assertTrue(manager.client().showLightBlocks());
+        assertTrue(manager.client().showStructureVoids());
     }
 }

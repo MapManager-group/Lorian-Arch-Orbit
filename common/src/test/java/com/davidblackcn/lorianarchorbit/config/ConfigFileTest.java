@@ -50,13 +50,14 @@ public final class ConfigFileTest {
         assertFalse(client.client().invisibleBlocksVisible());
         assertTrue(client.client().showBarriers());
         assertTrue(client.client().showLightBlocks());
+        assertTrue(client.client().showStructureVoids());
         assertTrue(client.client().fixPistons());
         assertTrue(client.client().fixGlassPanes());
         assertTrue(client.client().fixChests());
         assertTrue(client.client().fixNetherPortals());
         assertTrue(client.client().fixEndPortals());
         assertEquals(39, client.primaryWheel().groups().size());
-        assertEquals(56, client.secondaryWheel().groups().size());
+        assertEquals(60, client.secondaryWheel().groups().size());
         assertTrue(json(temporaryDirectory.resolve(ConfigConstants.PRIMARY_WHEEL_FILE))
                 .getAsJsonArray("groups").isEmpty());
         assertTrue(json(temporaryDirectory.resolve(ConfigConstants.SECONDARY_WHEEL_FILE))

@@ -9,6 +9,7 @@ import java.util.Map;
 
 /** Editable, memory-only gradient. Locks refer to sample positions, never item identity. */
 public final class GradientWorkbench {
+    public static final String BUILD_PALETTE = "Build-friendly blocks";
     public static final class Node {
         public String hex;
         public String steps;
@@ -21,7 +22,7 @@ public final class GradientWorkbench {
     public int selectedNode;
     public boolean oklab = true;
     public String face = "all";
-    public String palette = "build";
+    public String palette = BUILD_PALETTE;
     public GroupRef sourceGroup;
     public GroupRef targetGroup;
     public final java.util.Set<String> excluded = new java.util.HashSet<>();

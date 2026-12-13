@@ -21,7 +21,7 @@ public abstract class ClientLevelBreakingEffectMixin {
             BlockPos position, Direction direction, BlockState state, CallbackInfo callback
     ) {
         // The 26.3 outer effects method also plays sounds; suppress only the marker particles.
-        if (InvisibleBlocksRuntime.isSupportedState(state)) callback.cancel();
+        if (InvisibleBlocksRuntime.shouldSkipBreakingParticles(state)) callback.cancel();
     }
 
 }

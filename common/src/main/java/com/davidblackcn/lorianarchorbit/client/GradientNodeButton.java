@@ -17,9 +17,9 @@ final class GradientNodeButton extends Button {
         this.selected = selected;
     }
 
-    @Override protected void extractContents(GuiGraphicsExtractor graphics, int mx, int my, float tick) {
+    @Override protected void extractContents(GuiGraphicsExtractor graphics) {
         int x = getX(), y = getY();
-        graphics.fill(x, y, x + width, y + height, isHoveredOrFocused() ? 0xAA4D6A7D : 0x66202020);
+        graphics.fill(x, y, x + width, y + height, isHighlighted() ? 0xAA4D6A7D : 0x66202020);
         var font = Minecraft.getInstance().font;
         if (node.pinned != null) {
             HueTexture.draw(graphics, node.pinned.block().texture(), x + 5, y + 2, 16);

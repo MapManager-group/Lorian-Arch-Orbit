@@ -7,7 +7,7 @@ modId = "lorian_arch_orbit"
 version = "${version}"
 displayName = "Lorian’s Arch Orbit"
 authors = "DavidBlackCN"
-logoFile="assets/lorian_arch_orbit/icon.png"
+iconFile="assets/lorian_arch_orbit/icon.png"
 description = '''
 Building-assistance tools for creative builders, map makers, and modpack teams.
 '''
@@ -15,28 +15,28 @@ Building-assistance tools for creative builders, map makers, and modpack teams.
 [[dependencies.lorian_arch_orbit]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3.0.41-beta,)"
+versionRange = "[26.4.0.25-beta,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.lorian_arch_orbit]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,26.4)"
+versionRange = "[26.4,26.5)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.lorian_arch_orbit]]
 modId = "architectury"
 type = "required"
-versionRange = "[22.0.3,)"
+versionRange = "[23.1.2,)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.lorian_arch_orbit]]
 modId = "yet_another_config_lib_v3"
 type = "optional"
-versionRange = "[3.9.7,)"
+versionRange = "[3.9.12,)"
 ordering = "AFTER"
 side = "CLIENT"
 

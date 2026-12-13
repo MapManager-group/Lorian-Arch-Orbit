@@ -7,6 +7,11 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "minecraft:item/structure_void",
+      "sprite": "lorian_arch_orbit:block/structure_void"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "minecraft:item/light_00",
       "sprite": "lorian_arch_orbit:block/light_00"
     },

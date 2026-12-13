@@ -1,7 +1,7 @@
 package com.davidblackcn.lorianarchorbit.client;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -38,7 +38,7 @@ enum EditorPageIllustration {
             for (int i = 0; i < GRADIENT_BLOCKS.length; i++) {
                 var sprite = graphics.getSprite(new SpriteId(TextureAtlas.LOCATION_BLOCKS,
                         Identifier.withDefaultNamespace("block/" + GRADIENT_BLOCKS[i])));
-                for (int row = 0; row < 4; row++) graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite,
+                for (int row = 0; row < 4; row++) graphics.blitSprite(GuiPipeline.TEXTURED, sprite,
                         left + i * cell, top + row * cell, cell, cell);
             }
             WorkbenchFlatButton.border(graphics, left - 1, top - 1, cell * GRADIENT_BLOCKS.length + 2, cell * 4 + 2, 0x88777777);

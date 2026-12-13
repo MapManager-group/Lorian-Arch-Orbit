@@ -57,6 +57,8 @@
       "bubble_coral_block.png",
       "budding_amethyst.png",
       "calcite.png",
+      "calcite_pillar_side.png",
+      "calcite_pillar_top.png",
       "cartography_table_side2.png",
       "cartography_table_top.png",
       "carved_pumpkin.png",
@@ -70,10 +72,12 @@
       "chiseled_copper.png",
       "chiseled_deepslate.png",
       "chiseled_nether_bricks.png",
+      "chiseled_packed_ice.png",
       "chiseled_polished_blackstone.png",
       "chiseled_red_sandstone.png",
       "chiseled_resin_bricks.png",
       "chiseled_sandstone.png",
+      "chiseled_soulshale.png",
       "chiseled_stone_bricks.png",
       "chiseled_sulfur.png",
       "chiseled_tuff.png",
@@ -269,6 +273,7 @@
       "oxidized_copper_bulb_lit.png",
       "oxidized_cut_copper.png",
       "packed_ice.png",
+      "packed_ice_bricks.png",
       "packed_mud.png",
       "pale_moss_block.png",
       "pale_oak_log.png",
@@ -291,6 +296,9 @@
       "polished_basalt_top.png",
       "polished_blackstone.png",
       "polished_blackstone_bricks.png",
+      "polished_calcite.png",
+      "polished_calcite_bricks.png",
+      "polished_calcite_slab_side.png",
       "polished_cinnabar.png",
       "polished_deepslate.png",
       "polished_diorite.png",
@@ -363,6 +371,7 @@
       "smooth_stone.png",
       "smooth_stone_slab_side.png",
       "snow.png",
+      "snow_bricks.png",
       "soul_sand.png",
       "soul_soil.png",
       "sponge.png",
@@ -432,7 +441,7 @@
       "yellow_terracotta.png",
       "yellow_wool.png"
     ],
-    "count": 429
+    "count": 438
   },
   {
     "name": "Build-friendly blocks",
@@ -477,6 +486,8 @@
       "brown_wool.png",
       "bubble_coral_block.png",
       "calcite.png",
+      "calcite_pillar_side.png",
+      "calcite_pillar_top.png",
       "cherry_log.png",
       "cherry_planks.png",
       "chiseled_bookshelf_side.png",
@@ -485,10 +496,12 @@
       "chiseled_copper.png",
       "chiseled_deepslate.png",
       "chiseled_nether_bricks.png",
+      "chiseled_packed_ice.png",
       "chiseled_polished_blackstone.png",
       "chiseled_red_sandstone.png",
       "chiseled_resin_bricks.png",
       "chiseled_sandstone.png",
+      "chiseled_soulshale.png",
       "chiseled_stone_bricks.png",
       "chiseled_sulfur.png",
       "chiseled_tuff.png",
@@ -642,6 +655,7 @@
       "oxidized_copper.png",
       "oxidized_cut_copper.png",
       "packed_ice.png",
+      "packed_ice_bricks.png",
       "packed_mud.png",
       "pale_moss_block.png",
       "pale_oak_log.png",
@@ -659,6 +673,9 @@
       "polished_basalt_top.png",
       "polished_blackstone.png",
       "polished_blackstone_bricks.png",
+      "polished_calcite.png",
+      "polished_calcite_bricks.png",
+      "polished_calcite_slab_side.png",
       "polished_cinnabar.png",
       "polished_deepslate.png",
       "polished_diorite.png",
@@ -715,6 +732,7 @@
       "smooth_stone.png",
       "smooth_stone_slab_side.png",
       "snow.png",
+      "snow_bricks.png",
       "soul_sand.png",
       "soul_soil.png",
       "sponge.png",
@@ -774,7 +792,7 @@
       "yellow_terracotta.png",
       "yellow_wool.png"
     ],
-    "count": 336
+    "count": 345
   },
   {
     "name": "Grayscale blocks",
@@ -797,6 +815,8 @@
       "bone_block_side.png",
       "bone_block_top.png",
       "calcite.png",
+      "calcite_pillar_side.png",
+      "calcite_pillar_top.png",
       "chiseled_deepslate.png",
       "chiseled_polished_blackstone.png",
       "chiseled_stone_bricks.png",
@@ -856,6 +876,9 @@
       "polished_basalt_top.png",
       "polished_blackstone.png",
       "polished_blackstone_bricks.png",
+      "polished_calcite.png",
+      "polished_calcite_bricks.png",
+      "polished_calcite_slab_side.png",
       "polished_deepslate.png",
       "polished_diorite.png",
       "polished_tuff.png",
@@ -874,6 +897,7 @@
       "smooth_stone.png",
       "smooth_stone_slab_side.png",
       "snow.png",
+      "snow_bricks.png",
       "stone.png",
       "stone_bricks.png",
       "stonecutter_bottom.png",
@@ -888,7 +912,7 @@
       "white_stained_glass.png",
       "white_wool.png"
     ],
-    "count": 108
+    "count": 114
   },
   {
     "name": "Overworld natural blocks",
@@ -906,6 +930,7 @@
       "bone_block_side.png",
       "bone_block_top.png",
       "brain_coral_block.png",
+      "brittle_ice_0.png",
       "brown_mushroom_block.png",
       "brown_terracotta.png",
       "bubble_coral_block.png",
@@ -953,6 +978,8 @@
       "gravel.png",
       "horn_coral_block.png",
       "ice.png",
+      "ice_crystal.png",
+      "icicle_tip.png",
       "iron_ore.png",
       "jungle_log.png",
       "lapis_ore.png",
@@ -1027,7 +1054,7 @@
       "white_terracotta.png",
       "yellow_terracotta.png"
     ],
-    "count": 133
+    "count": 136
   },
   {
     "name": "Nether + End blocks",

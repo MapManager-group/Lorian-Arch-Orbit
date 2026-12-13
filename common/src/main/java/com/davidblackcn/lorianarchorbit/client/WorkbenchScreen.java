@@ -108,8 +108,8 @@ abstract class WorkbenchScreen extends AdaptivePaletteScreen {
     @Override protected final void renderContent(GuiGraphicsExtractor graphics, int x, int y, float tick) {
         boolean pointerMoved = lastPointerX != Integer.MIN_VALUE && (x != lastPointerX || y != lastPointerY);
         lastPointerX = x; lastPointerY = y;
-        super.renderContent(graphics, menuOpen() ? -1000 : x, menuOpen() ? -1000 : y, tick);
-        renderWorkbench(graphics, menuOpen() ? -1000 : x, menuOpen() ? -1000 : y, tick);
+        if (menuOpen()) graphics.extractWithoutMouse(() -> renderPage(graphics, -1000, -1000, tick));
+        else renderPage(graphics, x, y, tick);
         if (menuOpen()) {
             if (scrollbarDragging) scrollMenu(menuLayout.scrollAt(y, scrollbarGrab, menu.size()));
             int hovered = -1;
@@ -124,7 +124,8 @@ abstract class WorkbenchScreen extends AdaptivePaletteScreen {
             for (int i = 0; i < menuButtons.size(); i++) {
                 var button = menuButtons.get(i);
                 button.setFocused(menuNavigation.keyboard() && menuNavigation.index() == menuStart + i);
-                button.extractRenderState(graphics, menuNavigation.keyboard() ? -1000 : x, menuNavigation.keyboard() ? -1000 : y, tick);
+                if (menuNavigation.keyboard()) graphics.extractWithoutMouse(() -> button.extractRenderState(graphics));
+                else button.extractRenderState(graphics);
             }
             if (menuLayout.rows() < menu.size()) {
                 int right = menuLayout.x() + menuLayout.width() - 1, top = menuLayout.thumbY(menuStart, menu.size());
@@ -132,6 +133,10 @@ abstract class WorkbenchScreen extends AdaptivePaletteScreen {
                 graphics.fill(right - 6, top, right - 1, top + menuLayout.thumbHeight(menu.size()), 0xFFCCCCCC);
             }
         }
+    }
+    private void renderPage(GuiGraphicsExtractor graphics, int x, int y, float tick) {
+        super.renderContent(graphics, x, y, tick);
+        renderWorkbench(graphics, x, y, tick);
     }
     protected abstract void renderWorkbench(GuiGraphicsExtractor graphics, int x, int y, float tick);
     @Override protected final boolean mouseClickedContent(MouseButtonEvent event, boolean twice) {

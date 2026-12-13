@@ -10,15 +10,13 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(Screen.class)
 public abstract class PaletteScreenMixin {
-    @WrapOperation(method = "extractRenderStateWithTooltipAndSubtitles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;extractDeferredElements(IIF)V"))
-    private void lorianArchOrbit$paletteDeferred(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-                                                float partialTick, Operation<Void> original) {
+    @WrapOperation(method = "extractRenderStateWithTooltipAndSubtitles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;extractDeferredElements()V"))
+    private void lorianArchOrbit$paletteDeferred(GuiGraphicsExtractor graphics, Operation<Void> original) {
         if ((Object) this instanceof AdaptivePaletteScreen screen) {
-            screen.extractPaletteDeferred(graphics, mouseX, mouseY, partialTick,
-                    (g, x, y, tick) -> original.call(g, x, y, tick));
+            screen.extractPaletteLayer(graphics, () -> original.call(graphics));
         } else {
-            original.call(graphics, mouseX, mouseY, partialTick);
+            original.call(graphics);
         }
     }
 }

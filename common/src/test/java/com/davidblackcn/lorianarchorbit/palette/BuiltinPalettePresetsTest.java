@@ -19,7 +19,7 @@ public final class BuiltinPalettePresetsTest {
         List<PaletteGroup> groups = BuiltinPalettePresets.groups(PalettePreset.ITEM_TAG_A);
         PaletteGroup planks = group(groups, "builtin_wood_form_planks");
 
-        assertEquals(68, groups.size());
+        assertEquals(72, groups.size());
         assertContains(planks, "minecraft:oak_planks");
         assertContains(planks, "minecraft:birch_planks");
         assertContains(planks, "minecraft:acacia_planks");
@@ -44,7 +44,7 @@ public final class BuiltinPalettePresetsTest {
         List<PaletteGroup> groups = BuiltinPalettePresets.groups(PalettePreset.ITEM_TAG_B);
         PaletteGroup oak = group(groups, "builtin_wood_family_oak");
 
-        assertEquals(56, groups.size());
+        assertEquals(60, groups.size());
         assertContains(oak, "minecraft:oak_log");
         assertContains(oak, "minecraft:oak_planks");
         assertContains(oak, "minecraft:oak_fence");
@@ -60,6 +60,42 @@ public final class BuiltinPalettePresetsTest {
         assertContains(group(groups, "builtin_stone_family_sulfur"), "minecraft:sulfur_spike");
         assertContains(group(groups, "builtin_copper_state_waxed_oxidized"),
                 "minecraft:waxed_oxidized_copper_golem_statue");
+    }
+
+    @Test
+    void newBlocksAppearInTheMatchingFormFamilyAndColorGroups() {
+        for (String material : List.of("calcite", "polished_calcite", "polished_calcite_brick",
+                "packed_ice_brick", "snow_brick")) {
+            String family = switch (material) {
+                case "packed_ice_brick" -> "ice_family";
+                case "snow_brick" -> "snow_family";
+                default -> "stone_family_calcite";
+            };
+            assertPresets("masonry_form_slabs", family, "slab", material + "_slab");
+            assertPresets("masonry_form_stairs", family, "stairs", material + "_stairs");
+            assertPresets("masonry_form_walls", family, "wall", material + "_wall");
+        }
+        assertPresets("building_stone", "stone_family_calcite", "black-white", "polished_calcite");
+        assertPresets("masonry_form_pillars", "stone_family_calcite", "black-white", "calcite_pillar");
+        assertPresets("masonry_form_bricks", "stone_family_calcite", "black-white", "polished_calcite_bricks");
+        assertPresets("masonry_form_bricks", "snow_family", "black-white", "snow_bricks");
+        assertPresets("masonry_form_bricks", "ice_family", "cyan-blue", "packed_ice_bricks");
+        assertPresets("masonry_form_chiseled", "ice_family", "cyan-blue", "chiseled_packed_ice");
+        assertPresets("masonry_form_chiseled", "deep_dark_family", "sculk", "chiseled_soulshale");
+        assertPresets("building_ice", "ice_family", "cyan-blue", "brittle_ice", "icicle", "ice_crystal");
+        assertContains(group(BuiltinPalettePresets.groups(PalettePreset.COLOR_CATEGORIES), "builtin_visual_color_disc"),
+                "minecraft:music_disc_flurry");
+    }
+
+    private static void assertPresets(String form, String family, String color, String... items) {
+        var forms = group(BuiltinPalettePresets.groups(PalettePreset.ITEM_TAG_A), "builtin_" + form);
+        var families = group(BuiltinPalettePresets.groups(PalettePreset.ITEM_TAG_B), "builtin_" + family);
+        var colors = group(BuiltinPalettePresets.groups(PalettePreset.COLOR_CATEGORIES), "builtin_visual_color_" + color);
+        for (String item : items) {
+            assertContains(forms, "minecraft:" + item);
+            assertContains(families, "minecraft:" + item);
+            assertContains(colors, "minecraft:" + item);
+        }
     }
 
     @Test

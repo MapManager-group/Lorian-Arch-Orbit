@@ -3,7 +3,6 @@ package com.davidblackcn.lorianarchorbit.client;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
@@ -39,7 +38,7 @@ public abstract class AdaptivePaletteScreen extends Screen {
         if (message != null) {
             for (var child : children()) {
                 if (child instanceof AbstractWidget widget && child.getClass() == focused.getClass()
-                        && widget.visible && widget.active && widget.getMessage().equals(message)) {
+                        && widget.isActive() && widget.getMessage().equals(message)) {
                     setInitialFocus(widget);
                     if (widget instanceof EditBox box && cursor >= 0) box.setCursorPosition(cursor);
                     break;
@@ -49,30 +48,21 @@ public abstract class AdaptivePaletteScreen extends Screen {
     }
 
     @Override
-    public final void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        try (var ignored = PaletteRenderContext.open(graphics, viewport)) {
-            graphics.enableScissor(0, 0, width, height);
-            try {
-                renderContent(graphics, (int) Math.floor(viewport.mouseX(mouseX)),
-                        (int) Math.floor(viewport.mouseY(mouseY)), partialTick);
-            } finally {
-                graphics.disableScissor();
-            }
-        }
+    public final void extractRenderState(GuiGraphicsExtractor graphics) {
+        extractPaletteLayer(graphics, () ->
+                renderContent(graphics, graphics.mouseX(), graphics.mouseY(), graphics.partialTicks()));
     }
 
     protected void renderContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
-    /** Called once by Screen's deferred-render bridge, after ordinary page rendering. */
-    public final void extractPaletteDeferred(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick,
-                                             Renderable deferred) {
+    /** Screen extracts tooltips separately. Both layers need the same canvas and mouse coordinates. */
+    public final void extractPaletteLayer(GuiGraphicsExtractor graphics, Runnable layer) {
         try (var ignored = PaletteRenderContext.open(graphics, viewport)) {
             graphics.enableScissor(0, 0, width, height);
             try {
-                deferred.extractRenderState(graphics, (int) Math.floor(viewport.mouseX(mouseX)),
-                        (int) Math.floor(viewport.mouseY(mouseY)), partialTick);
+                layer.run();
             } finally {
                 graphics.disableScissor();
             }
@@ -80,13 +70,13 @@ public abstract class AdaptivePaletteScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         int canvasWidth = width;
         int canvasHeight = height;
         try {
             width = graphics.guiWidth();
             height = graphics.guiHeight();
-            super.extractBackground(graphics, mouseX, mouseY, partialTick);
+            super.extractBackground(graphics);
         } finally {
             width = canvasWidth;
             height = canvasHeight;

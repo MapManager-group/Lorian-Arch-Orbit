@@ -25,9 +25,9 @@ final class HueBlockPickerCell extends Button {
                 candidate.itemId(), candidate.block().texture());
     }
 
-    @Override protected void extractContents(GuiGraphicsExtractor graphics, int mx, int my, float tick) {
+    @Override protected void extractContents(GuiGraphicsExtractor graphics) {
         int x = getX(), y = getY();
-        if (isHoveredOrFocused()) graphics.fill(x, y, x + width, y + height, 0xAA4D6A7D);
+        if (isHighlighted()) graphics.fill(x, y, x + width, y + height, 0xAA4D6A7D);
         if (textures) HueTexture.draw(graphics, candidate.block().texture(), x + 2, y + 1, 16);
         else graphics.item(HueBlocksRuntime.stack(candidate), x + 2, y + 1);
         if (excluded) graphics.fill(x + 2, y + 8, x + width - 2, y + 10, 0xFFFF7777);

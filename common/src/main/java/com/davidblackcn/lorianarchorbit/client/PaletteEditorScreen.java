@@ -26,13 +26,12 @@ import com.davidblackcn.lorianarchorbit.palette.share.PaletteShareImporter;
 import com.davidblackcn.lorianarchorbit.palette.share.PaletteShareLayer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
@@ -754,7 +753,7 @@ public final class PaletteEditorScreen extends WorkbenchScreen {
     }
 
     private void playArrowClick() {
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        AbstractWidget.playButtonClickSound(minecraft.getSoundManager());
     }
 
     private List<ItemStack> filteredCreativeItems() {

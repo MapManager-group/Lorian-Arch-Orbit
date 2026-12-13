@@ -44,11 +44,12 @@ public final class LocalModelFaces {
         int y = variant.has("y") ? variant.get("y").getAsInt() : 0;
         if (x % 90 != 0 || y % 90 != 0) throw new IOException("Unsupported model rotation");
         Model model = model(HueResourceId.resource(variant.get("model").getAsString()), new HashSet<>());
+        boolean crossedPlanes = hasCrossedPlanes(model);
         Map<String, Set<String>> faces = new TreeMap<>();
         Set<String> tintedDirections = new HashSet<>();
         for (var value : model.elements()) {
             JsonObject element = value.getAsJsonObject();
-            if (element.has("rotation") && element.getAsJsonObject("rotation").get("angle").getAsDouble() != 0) {
+            if (!crossedPlanes && element.has("rotation") && element.getAsJsonObject("rotation").get("angle").getAsDouble() != 0) {
                 skip("sloped"); continue;
             }
             if (!element.has("faces")) continue;
@@ -77,6 +78,26 @@ public final class LocalModelFaces {
         if (!textures.isEmpty()) {
             JsonObject record = new JsonObject(); record.add("when", when); record.add("textures", textures); result.add(record);
         }
+    }
+
+    // A pair of crossed planes shows the same sprite from all four side views. Use the
+    // model's four view directions before applying blockstate rotation, as for ice crystals.
+    private static boolean hasCrossedPlanes(Model model) {
+        if (!model.textures().containsKey("cross") || model.elements().size() != 2) return false;
+        Set<String> directions = new HashSet<>();
+        for (var value : model.elements()) {
+            var element = value.getAsJsonObject();
+            var rotation = element.getAsJsonObject("rotation");
+            if (rotation == null || !"y".equals(rotation.get("axis").getAsString())
+                    || Math.abs(rotation.get("angle").getAsDouble()) != 45) return false;
+            var faces = element.getAsJsonObject("faces");
+            if (faces == null || faces.size() != 2) return false;
+            for (var face : faces.entrySet()) {
+                if (!"#cross".equals(face.getValue().getAsJsonObject().get("texture").getAsString())) return false;
+                directions.add(face.getKey());
+            }
+        }
+        return directions.equals(Set.of("north", "south", "east", "west"));
     }
 
     private Model model(String id, Set<String> ancestors) throws IOException {

@@ -17,9 +17,9 @@ final class WorkbenchFlatButton extends Button {
         this.expanded = expanded;
     }
 
-    @Override protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float tick) {
+    @Override protected void extractContents(GuiGraphicsExtractor graphics) {
         int x = getX(), y = getY(), w = getWidth(), h = getHeight();
-        boolean highlighted = active && isHoveredOrFocused();
+        boolean highlighted = active && (isHovered() || isFocused());
         int background = row < 0 ? 0xEE111111 : (row % 2 == 0 ? 0xFF353535 : 0xFF292929);
         graphics.fill(x, y, x + w, y + h, highlighted && row >= 0 ? 0xFF666666 : background);
         if (row < 0) border(graphics, x, y, w, h, highlighted ? 0xFFFFFFFF : 0xFFAAAAAA);

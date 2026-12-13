@@ -15,9 +15,9 @@ final class EditorPageCard extends Button {
         setTooltip(Tooltip.create(EditorSession.text(page.description())));
     }
 
-    @Override protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float tick) {
+    @Override protected void extractContents(GuiGraphicsExtractor graphics) {
         int x = getX(), y = getY(), w = getWidth(), h = getHeight();
-        boolean highlighted = isHoveredOrFocused();
+        boolean highlighted = isHighlighted();
         graphics.fill(x, y, x + w, y + h, highlighted ? 0xC02B3035 : 0xA0161B20);
         WorkbenchFlatButton.border(graphics, x, y, w, h, highlighted ? 0xFFE0E0E0 : 0x707D858D);
         var font = Minecraft.getInstance().font;

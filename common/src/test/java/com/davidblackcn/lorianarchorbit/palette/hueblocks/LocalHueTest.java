@@ -65,6 +65,24 @@ class LocalHueTest {
         assertEquals(Set.of("east"), faces.getFirst().faces()); assertTrue(faces.getFirst().defaultFaces().isEmpty());
         assertEquals("axis=x", faces.getFirst().placements().get("east"));
     }
+    @Test void crossedIceModelsExposeTheirSideViewsWithoutTreatingOtherSlopesAsFlat() throws Exception {
+        var parser = new LocalModelFaces(id -> {
+            try (var stream = getClass().getResourceAsStream("/assets/" + id.replace(':', '/'))) {
+                assertNotNull(stream, id);
+                return json(new String(stream.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
+            }
+        });
+        for (String model : List.of("ice_crystal", "icicle_tip")) {
+            var state = json("{\"variants\":{\"\":{\"model\":\"block/" + model + "\"}}}");
+            var surface = HueBlockFaces.resolve(parser.extract(state), Map.of(), Map.of()).getFirst();
+            assertEquals("minecraft:block/" + model, surface.texture());
+            assertEquals(Set.of("north", "south", "east", "west"), surface.faces());
+        }
+        var slope = new LocalModelFaces(id -> json("""
+                {"elements":[{"rotation":{"axis":"y","angle":45},"faces":{"north":{"texture":"block/stone"}}}]}
+                """));
+        assertTrue(slope.extract(json("{\"variants\":{\"\":{\"model\":\"block/slope\"}}}")).isEmpty());
+    }
     @Test void tintedOverlayRemovesUnderlyingFaceAndCyclesAreRejected() throws Exception {
         var assets = new HashMap<String, JsonObject>();
         assets.put("minecraft:models/block/grass.json", json("{\"elements\":[{\"faces\":{\"north\":{\"texture\":\"block/dirt\"},\"down\":{\"texture\":\"block/dirt\"}}},{\"faces\":{\"north\":{\"texture\":\"block/overlay\",\"tintindex\":0}}}]}"));

@@ -9,6 +9,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.level.block.NetherPortalBlock;
@@ -138,12 +139,11 @@ public final class ConnectedTextureModelFixer {
 
     private static List<BakedQuad> bedFootFaces(BlockState state, List<BakedQuad> existing) {
         Direction facing = state.getValue(BedBlock.FACING);
-        Direction seam = facing;
-        Bounds bounds = edgeBounds(seam, 3 / 16F, 9 / 16F, 0, 1);
+        Bounds bounds = bedEdgeBounds(state, facing);
         List<BakedQuad> result = new ArrayList<>(1);
-        Direction sourceDirection = seam.getOpposite();
+        Direction sourceDirection = facing.getOpposite();
         BakedQuad reference = exactReference(
-                existing, edgeBounds(sourceDirection, 3 / 16F, 9 / 16F, 0, 1), sourceDirection
+                existing, bedEdgeBounds(state, sourceDirection), sourceDirection
         );
         if (reference != null) BED_FOOT_FACES.put(new BedFootKey(state.getBlock(), facing), reference);
         addIfMissing(result, existing, reference, bounds);
@@ -156,13 +156,46 @@ public final class ConnectedTextureModelFixer {
     ) {
         if (existing.isEmpty()) return original;
         Direction facing = state.getValue(BedBlock.FACING);
-        Bounds bounds = edgeBounds(facing.getOpposite(), 3 / 16F, 9 / 16F, 0, 1);
-        if (existing.stream().anyMatch(quad -> covers(quad, bounds))) return original;
+        Bounds bounds = bedEdgeBounds(state, facing.getOpposite());
+        boolean straw = state.is(Blocks.STRAW_BED);
+        if (existing.stream().anyMatch(quad -> covers(quad, bounds) && (!straw || hasVisibleTexel(quad)))) {
+            return original;
+        }
         DeferredBedHeadPart addition = new DeferredBedHeadPart(
                 new BedFootKey(state.getBlock(), facing), bounds, original,
                 ambientOcclusion(parts, existing.getFirst())
         );
         return new WrappedModel(original, addition, ConnectionFixKind.BED);
+    }
+
+    // The vanilla straw head has a full-size seam quad mapped to an entirely clear UV rectangle.
+    // Check its sprite once at bake time so a resource pack with a painted seam keeps its own face.
+    static boolean hasVisibleTexel(BakedQuad quad) {
+        var sprite = quad.materialInfo().sprite();
+        var contents = sprite.contents();
+        float pixelsPerU = contents.width() / (sprite.getU1() - sprite.getU0());
+        float pixelsPerV = contents.height() / (sprite.getV1() - sprite.getV0());
+        int left = contents.width(), right = 0, top = contents.height(), bottom = 0;
+        for (int i = 0; i < BakedQuad.VERTEX_COUNT; i++) {
+            long uv = quad.packedUV(i);
+            float x = (UVPair.unpackU(uv) - sprite.getU0()) * pixelsPerU;
+            float y = (UVPair.unpackV(uv) - sprite.getV0()) * pixelsPerV;
+            left = Math.min(left, (int) Math.floor(x));
+            right = Math.max(right, (int) Math.ceil(x));
+            top = Math.min(top, (int) Math.floor(y));
+            bottom = Math.max(bottom, (int) Math.ceil(y));
+        }
+        // Keep unusual resource-pack UVs that fall outside the sprite or sample a single line.
+        if (left < 0 || top < 0 || right > contents.width() || bottom > contents.height()
+                || left >= right || top >= bottom) return true;
+        for (int frame : contents.getUniqueFrames()) {
+            for (int y = top; y < bottom; y++) {
+                for (int x = left; x < right; x++) {
+                    if (!contents.isTransparent(frame, x, y)) return true;
+                }
+            }
+        }
+        return false;
     }
 
     private static List<BakedQuad> doorFaces(BlockState state, List<BakedQuad> existing) {
@@ -269,12 +302,16 @@ public final class ConnectedTextureModelFixer {
         return connectionDirection.getOpposite();
     }
 
-    private static Bounds edgeBounds(Direction direction, float minY, float maxY, float minAcross, float maxAcross) {
+    static Bounds bedEdgeBounds(BlockState state, Direction direction) {
+        // Both halves meet at the base, below the straw bed's raised pillow.
+        boolean straw = state.is(Blocks.STRAW_BED);
+        float minY = straw ? 0 : 3 / 16F;
+        float maxY = straw ? 4 / 16F : 9 / 16F;
         return switch (direction) {
-            case NORTH -> new Bounds(minAcross, minY, 0, maxAcross, maxY, 0, Direction.NORTH);
-            case SOUTH -> new Bounds(minAcross, minY, 1, maxAcross, maxY, 1, Direction.SOUTH);
-            case WEST -> new Bounds(0, minY, minAcross, 0, maxY, maxAcross, Direction.WEST);
-            case EAST -> new Bounds(1, minY, minAcross, 1, maxY, maxAcross, Direction.EAST);
+            case NORTH -> new Bounds(0, minY, 0, 1, maxY, 0, direction);
+            case SOUTH -> new Bounds(0, minY, 1, 1, maxY, 1, direction);
+            case WEST -> new Bounds(0, minY, 0, 0, maxY, 1, direction);
+            case EAST -> new Bounds(1, minY, 0, 1, maxY, 1, direction);
             default -> throw new IllegalArgumentException("Connection direction must be horizontal");
         };
     }
