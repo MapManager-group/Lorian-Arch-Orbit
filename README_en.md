@@ -5,19 +5,21 @@
 
 [中文](README.md) · English
 
-<img src="./docs/image/icon.png" width="400" alt="Lorian’s Arch Orbit">
+| New logo | Old logo |
+| :---: | :---: |
+| ![New Lorian’s Arch Orbit logo](./docs/image/icon.png) | ![Old Lorian’s Arch Orbit logo](./docs/image/icon-old.png) |
 
-Lorian’s Arch Orbit helps you build in Creative mode. Scroll through a set of materials, hold the middle mouse button to pick a nearby block, or use textures from your active resource packs to plan a gradient for a wall or floor.
+A building-assistance mod for Creative builders, map makers, and modpack teams. It supports Minecraft 26.2, 26.3, and 26.4 on Fabric and NeoForge. Major features can be toggled independently and hot-reloaded.
 
 ## Installation and versions
 
 All three supported Minecraft versions use Java 25. Choose the v1.3.0 JAR that matches both your Minecraft version and loader. Place it in your game instance’s `mods` folder.
 
-| Minecraft | Loaders | Straw bed fix | Radial integration |
-| --- | --- | --- | --- |
-| 26.2 | Fabric, NeoForge | No straw beds in this version | Fabric only |
-| 26.3 | Fabric, NeoForge | Supported | Fabric only |
-| 26.4 | Fabric, NeoForge | Supported | Unavailable |
+| Minecraft | Loaders | Radial integration |
+| --- | --- | --- |
+| 26.2 | Fabric, NeoForge | Fabric only |
+| 26.3 | Fabric, NeoForge | Fabric only |
+| 26.4 | Fabric, NeoForge | Unavailable |
 
 - **Fabric** requires [Fabric API](https://modrinth.com/mod/fabric-api) and [Architectury API](https://modrinth.com/mod/architectury-api).
 - **NeoForge** requires [Architectury API](https://modrinth.com/mod/architectury-api).
