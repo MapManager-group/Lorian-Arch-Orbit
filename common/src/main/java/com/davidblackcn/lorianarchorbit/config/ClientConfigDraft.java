@@ -213,6 +213,14 @@ public final class ClientConfigDraft {
         feature("invisible_blocks").addProperty("show_light_blocks", show);
     }
 
+    public boolean showStructureVoids() {
+        return snapshot().showStructureVoids();
+    }
+
+    public void setShowStructureVoids(boolean show) {
+        feature("invisible_blocks").addProperty("show_structure_voids", show);
+    }
+
     public boolean hudEnabled() {
         return snapshot().hudEnabled();
     }
@@ -250,6 +258,7 @@ public final class ClientConfigDraft {
         setInvisibleBlocksVisible(defaults.invisibleBlocksVisible());
         setShowBarriers(defaults.showBarriers());
         setShowLightBlocks(defaults.showLightBlocks());
+        setShowStructureVoids(defaults.showStructureVoids());
         setHudEnabled(defaults.hudEnabled());
     }
 

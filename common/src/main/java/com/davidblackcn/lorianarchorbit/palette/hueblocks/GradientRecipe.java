@@ -63,6 +63,8 @@ public final class GradientRecipe {
             if (!paletteOnly && !format.equals("lorian-gradient-recipe")) throw new IllegalArgumentException("Not a gradient file");
             if (!Set.of("1", "2").contains(root.get("version").getAsString())) throw new IllegalArgumentException("Unsupported gradient format version");
             String face = string(root, "face", 16), palette = string(root, "palette", 160);
+            // Older workbenches exported the default under a short key instead of its palette name.
+            if (palette.equals("build")) palette = GradientWorkbench.BUILD_PALETTE;
             if (!face.equals("all") && !face.equals("sides") && !HueBlockFaces.DIRECTIONS.contains(face)) throw new IllegalArgumentException("Invalid face");
             GroupRef group = null;
             if (root.has("group")) {

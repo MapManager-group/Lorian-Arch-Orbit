@@ -9,8 +9,12 @@ import dev.architectury.registry.client.keymappings.KeyMappingRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentUtils;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.ArrayList;
 
 public final class InvisibleBlocksRuntime {
     private static final SectionRebuildCoalescer REBUILDS = new SectionRebuildCoalescer();
@@ -34,11 +38,15 @@ public final class InvisibleBlocksRuntime {
 
     public static boolean visible(InvisibleBlockKind kind) {
         if (!ClientConfigRuntime.initialized()) return false;
-        ClientConfigSnapshot config = ClientConfigRuntime.configManager().client();
+        return visible(kind, ClientConfigRuntime.configManager().client());
+    }
+
+    static boolean visible(InvisibleBlockKind kind, ClientConfigSnapshot config) {
         if (!config.featureEnabled(InvisibleBlocksFeature.ID) || !config.invisibleBlocksVisible()) return false;
         return switch (kind) {
             case BARRIER -> config.showBarriers();
             case LIGHT -> config.showLightBlocks();
+            case STRUCTURE_VOID -> config.showStructureVoids();
         };
     }
 
@@ -50,6 +58,7 @@ public final class InvisibleBlocksRuntime {
     static InvisibleBlockKind kind(BlockState state) {
         if (state.is(Blocks.BARRIER)) return InvisibleBlockKind.BARRIER;
         if (state.is(Blocks.LIGHT)) return InvisibleBlockKind.LIGHT;
+        if (state.is(Blocks.STRUCTURE_VOID)) return InvisibleBlockKind.STRUCTURE_VOID;
         return null;
     }
 
@@ -80,19 +89,22 @@ public final class InvisibleBlocksRuntime {
         }
         if (!visible) {
             showActionBar(minecraft, "message.lorian_arch_orbit.invisible_blocks.disabled");
-        } else if (config.showBarriers() && config.showLightBlocks()) {
-            showActionBar(minecraft, "message.lorian_arch_orbit.invisible_blocks.enabled_both");
-        } else if (config.showBarriers()) {
-            showActionBar(minecraft, "message.lorian_arch_orbit.invisible_blocks.enabled_barriers");
-        } else if (config.showLightBlocks()) {
-            showActionBar(minecraft, "message.lorian_arch_orbit.invisible_blocks.enabled_lights");
-        } else {
+            return;
+        }
+        var selected = new ArrayList<Block>(3);
+        if (config.showBarriers()) selected.add(Blocks.BARRIER);
+        if (config.showLightBlocks()) selected.add(Blocks.LIGHT);
+        if (config.showStructureVoids()) selected.add(Blocks.STRUCTURE_VOID);
+        if (selected.isEmpty()) {
             showActionBar(minecraft, "message.lorian_arch_orbit.invisible_blocks.enabled_none");
+        } else {
+            showActionBar(minecraft, "message.lorian_arch_orbit.invisible_blocks.enabled",
+                    ComponentUtils.formatList(selected, Block::getName));
         }
     }
 
-    private static void showActionBar(Minecraft minecraft, String translationKey) {
-        minecraft.gui.hud.setOverlayMessage(Component.translatable(translationKey), false);
+    private static void showActionBar(Minecraft minecraft, String translationKey, Object... args) {
+        minecraft.gui.hud.setOverlayMessage(Component.translatable(translationKey, args), false);
     }
 
     private static void rebuildLoadedView(Minecraft minecraft) {
@@ -101,6 +113,11 @@ public final class InvisibleBlocksRuntime {
     }
 
     public static boolean isSupportedState(BlockState state) {
+        return kind(state) != null;
+    }
+
+    public static boolean shouldSkipBreakingParticles(BlockState state) {
+        // Structure voids have a nonempty outline and can use vanilla hit particles.
         return state.is(Blocks.BARRIER) || state.is(Blocks.LIGHT);
     }
 

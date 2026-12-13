@@ -215,7 +215,7 @@ final class HueGradientScreen extends WorkbenchScreen {
     private Component paletteName(String name) {
         return switch (name) {
             case "Default (opaque only)" -> text("palette.opaque");
-            case "Build-friendly blocks" -> text("palette.build");
+            case GradientWorkbench.BUILD_PALETTE -> text("palette.build");
             case "Grayscale blocks" -> text("palette.gray");
             case "Overworld natural blocks" -> text("palette.overworld");
             case "Nether + End blocks" -> text("palette.dimensions");

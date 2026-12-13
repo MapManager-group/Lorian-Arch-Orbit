@@ -1,5 +1,7 @@
 package com.davidblackcn.lorianarchorbit.client.invisible;
 
+import com.davidblackcn.lorianarchorbit.config.ClientConfigCodec;
+import com.davidblackcn.lorianarchorbit.config.ClientConfigDraft;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.minecraft.SharedConstants;
@@ -32,16 +34,42 @@ public final class InvisibleBlocksRuntimeTest {
                 InvisibleBlocksRuntime.kind(Blocks.BARRIER.defaultBlockState()));
         assertEquals(InvisibleBlockKind.LIGHT,
                 InvisibleBlocksRuntime.kind(Blocks.LIGHT.defaultBlockState()));
-        assertNull(InvisibleBlocksRuntime.kind(Blocks.STRUCTURE_VOID.defaultBlockState()));
+        assertEquals(InvisibleBlockKind.STRUCTURE_VOID,
+                InvisibleBlocksRuntime.kind(Blocks.STRUCTURE_VOID.defaultBlockState()));
+        assertNull(InvisibleBlocksRuntime.kind(Blocks.STRUCTURE_BLOCK.defaultBlockState()));
         assertNull(InvisibleBlocksRuntime.kind(Blocks.AIR.defaultBlockState()));
         assertTrue(InvisibleBlocksRuntime.isSupportedState(Blocks.BARRIER.defaultBlockState()));
         assertTrue(InvisibleBlocksRuntime.isSupportedState(Blocks.LIGHT.defaultBlockState()));
-        assertFalse(InvisibleBlocksRuntime.isSupportedState(Blocks.STRUCTURE_VOID.defaultBlockState()));
+        assertTrue(InvisibleBlocksRuntime.isSupportedState(Blocks.STRUCTURE_VOID.defaultBlockState()));
+        assertTrue(InvisibleBlocksRuntime.shouldSkipBreakingParticles(Blocks.BARRIER.defaultBlockState()));
+        assertTrue(InvisibleBlocksRuntime.shouldSkipBreakingParticles(Blocks.LIGHT.defaultBlockState()));
+        assertFalse(InvisibleBlocksRuntime.shouldSkipBreakingParticles(Blocks.STRUCTURE_VOID.defaultBlockState()));
+    }
+
+    @Test
+    void structureVoidsRespectTheSharedToggleAndIndependentFilter() {
+        var codec = new ClientConfigCodec();
+        var draft = new ClientConfigDraft(codec.defaults());
+        assertFalse(InvisibleBlocksRuntime.visible(InvisibleBlockKind.STRUCTURE_VOID, draft.snapshot()));
+        draft.setInvisibleBlocksVisible(true);
+        var all = draft.snapshot();
+        assertTrue(InvisibleBlocksRuntime.visible(InvisibleBlockKind.STRUCTURE_VOID, all));
+        draft.setShowStructureVoids(false);
+        var filtered = draft.snapshot();
+        assertEquals(Set.of("invisible_blocks"), codec.changedNamespaces(all, filtered));
+        assertFalse(InvisibleBlocksRuntime.visible(InvisibleBlockKind.STRUCTURE_VOID, filtered));
+        assertTrue(InvisibleBlocksRuntime.visible(InvisibleBlockKind.BARRIER, filtered));
+        assertTrue(InvisibleBlocksRuntime.visible(InvisibleBlockKind.LIGHT, filtered));
+        draft.setShowStructureVoids(true);
+        draft.setFeatureEnabled("invisible_blocks", false);
+        assertFalse(InvisibleBlocksRuntime.visible(InvisibleBlockKind.STRUCTURE_VOID, draft.snapshot()));
     }
 
     @Test
     void everySupportedBlockStateUsesItsMatchingMarkerTexture() throws Exception {
         assertMarkerModel("barrier", "lorian_arch_orbit:block/barrier", "minecraft:block/red_stained_glass");
+        assertMarkerModel("structure_void", "lorian_arch_orbit:block/structure_void",
+                "minecraft:block/magenta_stained_glass");
         for (int level = 0; level <= 15; level++) {
             String model = "light_%02d".formatted(level);
             assertMarkerModel(model, "lorian_arch_orbit:block/" + model, "minecraft:block/yellow_stained_glass");
@@ -54,6 +82,8 @@ public final class InvisibleBlocksRuntimeTest {
         Set<String> expectedSprites = new HashSet<>();
         expectedResources.add("minecraft:item/barrier");
         expectedSprites.add("lorian_arch_orbit:block/barrier");
+        expectedResources.add("minecraft:item/structure_void");
+        expectedSprites.add("lorian_arch_orbit:block/structure_void");
         for (int level = 0; level <= 15; level++) {
             String model = "light_%02d".formatted(level);
             expectedResources.add("minecraft:item/" + model);

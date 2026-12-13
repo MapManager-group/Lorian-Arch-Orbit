@@ -171,6 +171,9 @@ public final class ClientConfigCodec implements ConfigCodec<ClientConfigSnapshot
         boolean showLightBlocks = JsonConfigSupport.bool(
                 invisible, "show_light_blocks", true, "features.invisible_blocks.show_light_blocks", warnings
         );
+        boolean showStructureVoids = JsonConfigSupport.bool(
+                invisible, "show_structure_voids", true, "features.invisible_blocks.show_structure_voids", warnings
+        );
 
         JsonObject ui = JsonConfigSupport.object(root, "ui", warnings);
         boolean hudEnabled = JsonConfigSupport.bool(ui, "hud_enabled", true, "ui.hud_enabled", warnings);
@@ -202,6 +205,7 @@ public final class ClientConfigCodec implements ConfigCodec<ClientConfigSnapshot
                 currentlyVisible,
                 showBarriers,
                 showLightBlocks,
+                showStructureVoids,
                 hudEnabled
         );
         return new DecodedConfig<>(snapshot, migrated, warnings);
@@ -250,7 +254,8 @@ public final class ClientConfigCodec implements ConfigCodec<ClientConfigSnapshot
                     || previous.smartPickDebugStats() != next.smartPickDebugStats();
             case "invisible_blocks" -> previous.invisibleBlocksVisible() != next.invisibleBlocksVisible()
                     || previous.showBarriers() != next.showBarriers()
-                    || previous.showLightBlocks() != next.showLightBlocks();
+                    || previous.showLightBlocks() != next.showLightBlocks()
+                    || previous.showStructureVoids() != next.showStructureVoids();
             case "connected_texture_fix" -> previous.fixWalls() != next.fixWalls()
                     || previous.fixBeds() != next.fixBeds()
                     || previous.fixDoors() != next.fixDoors()

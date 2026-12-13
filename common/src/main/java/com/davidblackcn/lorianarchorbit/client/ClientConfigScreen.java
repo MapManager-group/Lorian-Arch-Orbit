@@ -130,6 +130,8 @@ public final class ClientConfigScreen {
                 draft::showBarriers, draft::setShowBarriers);
         addBoolean(behavior, resettable, "invisible_blocks.show_light_blocks", true,
                 draft::showLightBlocks, draft::setShowLightBlocks);
+        addBoolean(behavior, resettable, "invisible_blocks.show_structure_voids", true,
+                draft::showStructureVoids, draft::setShowStructureVoids);
 
         ConfigCategory.Builder interfaceCategory = ConfigCategory.createBuilder()
                 .name(text("category.interface"));
@@ -206,7 +208,9 @@ public final class ClientConfigScreen {
                 .name(text(key + ".name"))
                 .description(description(key))
                 .binding(defaultValue, getter, setter)
-                .controller(value -> EnumControllerBuilder.create(value).enumClass(type))
+                .controller(value -> EnumControllerBuilder.create(value).enumClass(type)
+                        .valueFormatter(mode -> text(key + "."
+                                + mode.name().toLowerCase(java.util.Locale.ROOT))))
                 .build();
         resettable.add(option);
         category.option(option);

@@ -20,7 +20,7 @@ public abstract class ClientLevelBreakingEffectMixin {
             BlockPos position, Direction direction, CallbackInfo callback
     ) {
         ClientLevel level = (ClientLevel) (Object) this;
-        if (InvisibleBlocksRuntime.isSupportedState(level.getBlockState(position))) callback.cancel();
+        if (InvisibleBlocksRuntime.shouldSkipBreakingParticles(level.getBlockState(position))) callback.cancel();
     }
 
 }

@@ -205,7 +205,7 @@ public final class ClientPaletteRuntime {
         activeLayer = layer;
         radial = new RadialMenuSnapshot<>(entries, selectedIndex);
         ClientInteractionRuntime.hud().showPaletteRadial(
-                OWNER, hudSnapshot(radial), animationMode(), nowMillis
+                OWNER, hudSnapshot(radial), animationMode(), nowMillis, tierLabel(layer)
         );
         showSelectedName();
     }
@@ -299,6 +299,26 @@ public final class ClientPaletteRuntime {
         }
         radial.selected().ifPresent(selected -> ClientInteractionRuntime.hud().showNumeric(OWNER,
                 selected.stack.getHoverName()));
+    }
+
+    private static Component tierLabel(PaletteLayerGestureState.Layer layer) {
+        Component level = switch (layer) {
+            case PRIMARY -> Component.translatable("palette_editor.lorian_arch_orbit.layer.primary");
+            case SECONDARY -> Component.translatable("palette_editor.lorian_arch_orbit.layer.secondary");
+            case TEMPORARY -> Component.translatable("palette_editor.lorian_arch_orbit.layer.temporary");
+        };
+        if (layer == PaletteLayerGestureState.Layer.TEMPORARY) return level;
+        var client = ClientConfigRuntime.configManager().client();
+        var preset = layer == PaletteLayerGestureState.Layer.PRIMARY
+                ? client.primaryPalettePreset()
+                : client.secondaryPalettePreset();
+        String presetKey = switch (preset) {
+            case ITEM_TAG_A -> "config.lorian_arch_orbit.palette_wheel.preset.item_tag_a";
+            case ITEM_TAG_B -> "config.lorian_arch_orbit.palette_wheel.preset.item_tag_b";
+            case COLOR_CATEGORIES -> "config.lorian_arch_orbit.palette_wheel.preset.color_categories";
+        };
+        return Component.translatable("palette_editor.lorian_arch_orbit.layer.with_preset",
+                level, Component.translatable(presetKey));
     }
 
     private static synchronized void close(boolean animate) {

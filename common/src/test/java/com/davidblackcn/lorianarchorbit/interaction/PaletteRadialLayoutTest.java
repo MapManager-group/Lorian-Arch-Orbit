@@ -23,7 +23,8 @@ class PaletteRadialLayoutTest {
                         assertTrue(2 * ring.radius() * Math.sin(Math.PI / ring.visibleCount()) >= PaletteRadialLayout.SLOT_SPACING - 1e-8);
                     }
                     double hudScale = Math.max(1, 1 / viewport.scale());
-                    if (PaletteRadialLayout.BOTTOM_HUD_SAFE_AREA * hudScale + 10 <= viewport.height() / 2) {
+                    if (PaletteRadialLayout.TOP_HUD_SAFE_AREA * hudScale + 10 <= viewport.height() / 2
+                            && PaletteRadialLayout.BOTTOM_HUD_SAFE_AREA * hudScale + 10 <= viewport.height() / 2) {
                         assertTrue(viewport.height() / 2 + ring.radius() + 10
                                 <= viewport.height() - PaletteRadialLayout.BOTTOM_HUD_SAFE_AREA * hudScale + 1e-8);
                         assertTrue(viewport.height() / 2 - ring.radius() - 10
@@ -38,6 +39,15 @@ class PaletteRadialLayoutTest {
     void capacityBoundaryAndEverySelectionRemainReachableIncludingRepeats() {
         List<Integer> entries = IntStream.range(0, 100).map(i -> i / 2).boxed().toList();
         int capacity = PaletteRadialLayout.calculate(100, 80).visibleCount();
+        int uncapped = PaletteRadialLayout.calculate(1000, 1000).visibleCount();
+        assertTrue(uncapped > 90, "geometry should no longer be capped at 90");
+        assertTrue(uncapped < 1000, "spacing should still bound capacity");
+        assertEquals(PaletteRadialLayout.MINIMUM_RADIUS,
+                PaletteRadialLayout.calculate(1, 1000).radius());
+        assertEquals(PaletteRadialLayout.MINIMUM_RADIUS,
+                PaletteRadialLayout.calculate(PaletteRadialLayout.BASELINE_COUNT, 1000).radius());
+        assertTrue(PaletteRadialLayout.calculate(PaletteRadialLayout.BASELINE_COUNT + 1, 1000).radius()
+                > PaletteRadialLayout.MINIMUM_RADIUS);
         for (int selected = -1; selected <= entries.size(); selected++) {
             var window = RadialMenuWindow.from(entries, selected, capacity);
             assertEquals(entries.get(Math.floorMod(selected, entries.size())), window.selected().orElseThrow());
