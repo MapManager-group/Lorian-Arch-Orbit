@@ -1,5 +1,12 @@
 # Lorian’s Arch Orbit · Update Notes
 
+## v1.3.1 · Minecraft 26.2, 26.3 and 26.4
+
+- 🐛 fix(connected-textures) Fix startup crashes with Optimized Block Entities 1.3.0–1.3.2. Restore missing faces on isolated double chest halves while preserving lid and latch animations.
+- 🔧 chore(neoforge) Use `iconFile` on 26.2 and 26.3 to remove Arch Orbit’s deprecated logo field warning.
+- ✨ feat(distance) Add a spyglass button to the Fabric title and pause menus when Bobby or Voxy is installed. Choose normal view distance, Bobby full chunks or Voxy distant terrain. Minecraft 26.4 currently supports Bobby only.
+- ✨ feat(distance) Highlight the selection in bold yellow brackets and show the active and pending modes separately. After saving, quit from the title screen or leave the current world directly from the selector. In-world changes take effect on rejoining. Existing caches and unrelated settings are preserved. Conflicting or partial combinations reset to normal view distance on first use.
+
 ## v1.3.0 · Minecraft 26.2, 26.3 and 26.4
 
 - ✨ feat(migration) Add Minecraft 26.4 builds for Fabric and NeoForge. Adapt the wheel and gradient editors to the new rendering and mouse coordinate APIs.
