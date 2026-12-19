@@ -24,6 +24,10 @@ dependencies {
     // standalone configuration tests do not depend on an incidental transitive edge.
     implementation "com.google.code.gson:gson:$rootProject.gson_version"
 
+    // Only the Bobby adapter needs HOCON. Bobby provides it at runtime.
+    compileOnly "com.typesafe:config:$rootProject.typesafe_config_version"
+    testRuntimeOnly "com.typesafe:config:$rootProject.typesafe_config_version"
+
     // YACL is a client library. Keep it compile-only in common so dedicated servers do not receive it.
     compileOnly "dev.isxander:yet-another-config-lib:$rootProject.yacl_version+$rootProject.minecraft_version-fabric"
 
@@ -45,7 +49,7 @@ tasks.named('test', Test) {
             sourceSets.main.output,
             configurations.testRuntimeClasspath.filter {
                 it.name.startsWith('junit-') || it.name.startsWith('opentest4j-') ||
-                        it.name.startsWith('gson-')
+                        it.name.startsWith('gson-') || it.name.startsWith('config-')
             }
     )
 }
@@ -60,9 +64,14 @@ tasks.register('unitTest', JavaExec) {
     group = 'verification'
     description = 'Runs pure common unit tests through the JUnit Platform console.'
     dependsOn tasks.named('testClasses')
+    // Loom may put both Windows architectures on the console launcher's classpath.
+    def windowsX64 = System.getProperty('os.name').startsWith('Windows') &&
+            System.getProperty('os.arch') in ['amd64', 'x86_64']
     classpath = files(
             configurations.junitConsole,
-            configurations.testRuntimeClasspath,
+            configurations.testRuntimeClasspath.filter {
+                !windowsX64 || !it.name.endsWith('-natives-windows-arm64.jar')
+            },
             sourceSets.test.output,
             sourceSets.main.output
     )
