@@ -1,6 +1,6 @@
 # 版本兼容与构建
 
-Lorian’s Arch Orbit v1.3.0 为 Minecraft 26.2、26.3、26.4 分别提供 Fabric 和 NeoForge 发行包。请按游戏版本和加载器选择对应文件。三个分支独立构建，均使用 Java 25、Gradle 9.5.1 和无混淆官方命名。
+Lorian’s Arch Orbit v1.3.1 为 Minecraft 26.2、26.3、26.4 分别提供 Fabric 和 NeoForge 发行包。请按游戏版本和加载器选择对应文件。三个分支独立构建，均使用 Java 25、Gradle 9.5.1 和无混淆官方命名。
 
 ## 运行依赖
 
@@ -20,6 +20,22 @@ Lorian’s Arch Orbit v1.3.0 为 Minecraft 26.2、26.3、26.4 分别提供 Fabri
 | 26.3 | 3.9.7 | 21.0.0 | 3.2.2+26.3 |
 | 26.4 | 3.9.12 | 22.0.0-rc.1 | 暂未启用 |
 
+在 26.2 的 NeoForge 客户端上，Architectury API 21.0.7 可能会提示其 `logoFile` 字段已弃用。若只有这条警告，可以继续进入主菜单。Arch Orbit 的三个版本均已使用 `iconFile`。
+
+## 可选客户端联动
+
+下表列出 Fabric 客户端的验证组合。以下 Mod 均为可选依赖，NeoForge 版和专用服务器无需安装。远景选择器独立于 YACL 配置页。
+
+| Minecraft | [Optimized Block Entities](https://modrinth.com/mod/obe/versions) | [Bobby](https://modrinth.com/mod/bobby) | [Voxy](https://modrinth.com/mod/voxy/versions) | 双装远景时的 Sodium |
+| --- | --- | --- | --- | --- |
+| 26.2 | 1.1.49、1.3.0 至 1.3.2 | 5.2.15 | 0.2.19-beta | 0.9.2 |
+| 26.3 | 1.2.0、1.3.0 至 1.3.2 | 5.2.17 | 0.2.21-beta | 0.9.4 |
+| 26.4 | 1.2.17、1.3.0 至 1.3.2 | 5.2.18 | 暂无对应版本 | — |
+
+OBE 1.3.2 改为一次生成整个箱子模型，旧版则逐个处理箱体、箱盖和锁扣。Arch Orbit v1.3.1 兼容这两种方式。箱子闭合时的静态模型和打开时的动态模型都沿用「连接材质修复」中的箱子开关。
+
+26.3 的 Voxy 0.2.20-beta、0.2.21-beta 与 Iris 1.12 及以上版本互斥。Fabric 在进入主菜单前就会检查依赖，选择普通视距或 Bobby 也无法跳过此检查。安装前请核对 Voxy 对 Sodium、Iris 的版本要求。详见[远景模式](../CONFIGURATION.md#远景模式)。
+
 ## 功能差异
 
 | Minecraft | 同类 / 同系 / 色系渐变组数 | 方块与配色 |
@@ -32,7 +48,7 @@ Lorian’s Arch Orbit v1.3.0 为 Minecraft 26.2、26.3、26.4 分别提供 Fabri
 
 ## 配置与数据兼容
 
-| 类型 | v1.3.0 的读写规则 |
+| 类型 | v1.3.1 的读写规则 |
 | --- | --- |
 | 配置 | 当前 schema 为 3。缺少 `show_structure_voids` 时默认选中结构空位，仍沿用原有显示总开关。 |
 | 交互距离 | 协议版本为 1。服务端未安装、未授权或协议不匹配时，客户端保持原版距离。 |
@@ -52,8 +68,8 @@ Lorian’s Arch Orbit v1.3.0 为 Minecraft 26.2、26.3、26.4 分别提供 Fabri
 
 在 macOS 或 Linux 上使用 `./gradlew build`。`build` 包含公共模块单元测试和两个加载器的构建。发行包路径如下，安装时只选其中一个，跳过 `-dev.jar` 和 `-sources.jar`。
 
-- `fabric/build/libs/lorian-arch-orbit-fabric-1.3.0+<游戏版本>.jar`
-- `neoforge/build/libs/lorian-arch-orbit-neoforge-1.3.0+<游戏版本>.jar`
+- `fabric/build/libs/lorian-arch-orbit-fabric-1.3.1+<游戏版本>.jar`
+- `neoforge/build/libs/lorian-arch-orbit-neoforge-1.3.1+<游戏版本>.jar`
 
 需要验证资源生成时单独运行 `.\gradlew.bat :fabric:runDatagen`。在 26.4 中，将它和 `:fabric:runServer` 放进同一次 Gradle 调用会触发 `fabric/run/resources` 的任务依赖检查。
 
