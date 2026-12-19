@@ -13,7 +13,7 @@ A building-assistance mod for Creative builders, map makers, and modpack teams. 
 
 ## Installation and versions
 
-All three supported Minecraft versions use Java 25. Choose the v1.3.0 JAR that matches both your Minecraft version and loader. Place it in your game instance’s `mods` folder.
+All three supported Minecraft versions use Java 25. Choose the v1.3.1 JAR that matches both your Minecraft version and loader. Place it in your game instance’s `mods` folder.
 
 | Minecraft | Loaders | Radial integration |
 | --- | --- | --- |
@@ -88,6 +88,20 @@ You can also enable individual fixes for standard walls, glass panes, extended p
 Press `V` to show or hide barriers, light blocks and structure voids. Press `O` and open **Behavior** to choose which types to show. Structure voids (`minecraft:structure_void`) use the vanilla icon on a translucent magenta background. Selection and collision shapes stay the same.
 
 ![Visible markers for barriers, light blocks and structure voids](./docs/image/不可见方块显示.png)
+
+### Distance mode
+
+Install [Bobby](https://modrinth.com/mod/bobby), [Voxy](https://modrinth.com/mod/voxy) or both on Fabric. Click the **spyglass** beside the buttons on the title or pause menu. Your selection appears in bold yellow text inside square brackets. Click **Apply** to save it. Unavailable modes are greyed out. This screen works without YACL or Mod Menu.
+
+| Title menu | Distance mode |
+| :---: | :---: |
+| ![Spyglass beside the Multiplayer button](./docs/image/远景模式入口.png) | ![Selecting Voxy while Bobby is active](./docs/image/远景模式选择.png) |
+
+- **Normal view distance** turns off both features and keeps your caches.
+- **Bobby full chunks** shows previously visited chunks in full detail beyond the server’s view distance, up to your client’s render distance.
+- **Voxy distant terrain** records chunks you visit and draws distant terrain and buildings with simplified models.
+
+After applying a change in a world, use the button at the bottom to save and quit to the title screen or disconnect from the server. The new mode takes effect when you rejoin. On first use, Arch Orbit switches to normal view distance if both mods are enabled or only some of Voxy’s three switches are on. Minecraft 26.4 currently supports Bobby only.
 
 ## Documentation
 
