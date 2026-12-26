@@ -97,7 +97,7 @@
 
 ### Radial 共用按键与目标物品
 
-仅适用于 Minecraft 26.2 和 26.3 的 Fabric 版。26.4.1 和 NeoForge 版可直接使用本 Mod 的三级色轮。
+三个版本的 Fabric 客户端均可选装 Radial。请按 [版本对照表](VERSION_COMPATIBILITY.md#运行依赖)选择对应版本。未安装 Radial 时，Fabric 和 NeoForge 都可以使用 Arch Orbit 的三级色轮。
 
 当普通色轮和 Radial 共用按键且色轮功能已开启时，**主手非空就由本 Mod 占用按键**，即使没有匹配的分组或当前不在创造模式。副手物品不影响判断。主手为空时，按键交给 Radial。Radial 界面会打断连按手势，想空手使用临时色轮时，请给临时色轮绑定独立按键。也可以直接把普通色轮和 Radial 分开绑定。
 

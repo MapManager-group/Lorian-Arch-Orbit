@@ -97,7 +97,7 @@ Use the upper-right menu to switch to the gradient workbench, or **Back** at the
 
 ### Radial shared keys and target items
 
-Radial integration is available on Fabric for Minecraft 26.2 and 26.3. All three built-in wheels also work on 26.4.1 and NeoForge without Radial.
+Radial is optional on all three Fabric versions. Choose the [Radial build for your Minecraft version](VERSION_COMPATIBILITY.md#运行依赖). All three built-in wheels work without Radial on both Fabric and NeoForge.
 
 When the regular wheel shares a key with Radial and the palette feature is enabled, **a nonempty main hand reserves the key for this mod**. This applies even without a matching group or outside Creative mode. The offhand has no effect. With an empty main hand, Radial takes the key and its screen interrupts the multi-press gesture. For empty-hand access to the temporary wheel, give it a dedicated key. You can also bind Radial and the regular wheel separately.
 
