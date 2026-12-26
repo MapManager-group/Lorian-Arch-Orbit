@@ -9,17 +9,17 @@
 | :---: | :---: |
 | ![Lorian’s Arch Orbit 新 Logo](./docs/image/icon.png) | ![Lorian’s Arch Orbit 旧 Logo](./docs/image/icon-old.png) |
 
-面向创造模式建筑师、地图作者和整合包团队的建筑辅助 Mod。支持 Minecraft 26.2、26.3 和 26.4 的 Fabric 与 NeoForge 版本，主要功能均可独立开关并热重载。
+面向创造模式建筑师、地图作者和整合包团队的建筑辅助 Mod。支持 Minecraft 26.2、26.3 和 26.4.1 的 Fabric 与 NeoForge 版本，主要功能均可独立开关并热重载。
 
 ## 安装与版本
 
-v1.3.1 支持以下三个 Minecraft 版本，均使用 Java 25。请按游戏版本和加载器选择对应的 JAR，放进游戏实例的 `mods` 目录。
+v1.3.2 支持以下三个 Minecraft 版本，均使用 Java 25。请按游戏版本和加载器选择对应的 JAR，放进游戏实例的 `mods` 目录。
 
 | Minecraft | 加载器 | Radial 联动 |
 | --- | --- | --- |
 | 26.2 | Fabric、NeoForge | 仅 Fabric |
 | 26.3 | Fabric、NeoForge | 仅 Fabric |
-| 26.4 | Fabric、NeoForge | 暂未启用 |
+| 26.4.1 | Fabric、NeoForge | 暂未启用 |
 
 - **Fabric** 需要 [Fabric API](https://modrinth.com/mod/fabric-api) 和 [Architectury API](https://modrinth.com/mod/architectury-api)。
 - **NeoForge** 需要 [Architectury API](https://modrinth.com/mod/architectury-api)。
@@ -99,7 +99,9 @@ v1.3.1 支持以下三个 Minecraft 版本，均使用 Java 25。请按游戏版
 - **Bobby 完整区块** 在客户端视距内，显示服务器视距外曾经走访过的完整区块。适合查看远处建筑的细节。
 - **Voxy 远景** 采集走访过的区块，用简化模型显示大范围的地形和建筑。
 
-在世界内应用后，可以用页面底部的按钮保存并退出世界或断开连接。重新进入世界时，新模式就会生效。首次使用时，如果两种远景同时开启，或 Voxy 的三个开关只开启了部分，Mod 会自动切回普通视距。26.4 目前仅支持 Bobby。详见[远景配置与生效时机](CONFIGURATION.md#远景模式)。
+在主菜单应用后，直接进入世界即可。只有需要重启客户端时，页面才会显示「退出游戏」。在世界内应用后，可以用底部按钮保存并退出世界或断开连接，重进后新模式生效。
+
+首次使用时，如果两种远景同时开启，或 Voxy 的三个开关只开启了部分，Mod 会自动切回普通视距。26.4.1 目前仅支持 Bobby。详见[远景配置与生效时机](CONFIGURATION.md#远景模式)。
 
 ## 文档
 

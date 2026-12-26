@@ -29,7 +29,7 @@ dependencies {
     testRuntimeOnly "com.typesafe:config:$rootProject.typesafe_config_version"
 
     // YACL is a client library. Keep it compile-only in common so dedicated servers do not receive it.
-    compileOnly "dev.isxander:yet-another-config-lib:$rootProject.yacl_version+$rootProject.minecraft_version-fabric"
+    compileOnly "dev.isxander:yet-another-config-lib:$rootProject.yacl_version-fabric"
 
     junitConsole "org.junit.platform:junit-platform-console-standalone:$rootProject.junit_platform_version"
 

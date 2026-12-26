@@ -15,21 +15,21 @@ Building-assistance tools for creative builders, map makers, and modpack teams.
 [[dependencies.lorian_arch_orbit]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.4.0.25-beta,)"
+versionRange = "[26.4.1.5-beta,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.lorian_arch_orbit]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.4,26.5)"
+versionRange = "[26.4.1,26.5)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.lorian_arch_orbit]]
 modId = "architectury"
 type = "required"
-versionRange = "[23.1.2,)"
+versionRange = "[23.3.6,)"
 ordering = "AFTER"
 side = "BOTH"
 

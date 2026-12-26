@@ -21,7 +21,7 @@ public final class LorianArchOrbitFabricClient implements ClientModInitializer {
         FabricLoader loader = FabricLoader.getInstance();
         DistanceModeRuntime.initialize(
                 loader.isModLoaded("bobby") ? new BobbyDistance() : null,
-                null // Voxy has no 26.4 release.
+                null // Voxy has no 26.4.1 release.
         );
         net.fabricmc.fabric.api.resource.v1.ResourceLoader.get(net.minecraft.server.packs.PackType.CLIENT_RESOURCES)
                 .registerReloadListener(net.minecraft.resources.Identifier.fromNamespaceAndPath("lorian_arch_orbit", "local_colors"),

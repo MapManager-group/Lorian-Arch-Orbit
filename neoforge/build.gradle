@@ -43,8 +43,8 @@ dependencies {
     implementation "dev.architectury:architectury-neoforge:$rootProject.architectury_api_version"
 
     // The configuration UI is implemented in stage 3; resolve its API now without adding server runtime classes.
-    compileOnly "dev.isxander:yet-another-config-lib:$rootProject.yacl_version+$rootProject.minecraft_version-neoforge"
-    clientDevelopmentRuntime "dev.isxander:yet-another-config-lib:$rootProject.yacl_version+$rootProject.minecraft_version-neoforge"
+    compileOnly "dev.isxander:yet-another-config-lib:$rootProject.yacl_version-neoforge"
+    clientDevelopmentRuntime "dev.isxander:yet-another-config-lib:$rootProject.yacl_version-neoforge"
 
     common(project(path: ':common')) { transitive = false }
     shadowBundle project(path: ':common', configuration: 'transformProductionNeoForge')

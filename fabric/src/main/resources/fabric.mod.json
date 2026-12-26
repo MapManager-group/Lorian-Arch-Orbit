@@ -29,13 +29,13 @@
   ],
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": "~26.4",
+    "minecraft": "~26.4.1",
     "java": ">=25",
-    "architectury": ">=23.1.2",
-    "fabric-api": ">=0.169.3+26.4"
+    "architectury": ">=23.3.6",
+    "fabric-api": ">=0.170.1+26.4.1"
   },
   "recommends": {
     "yet_another_config_lib_v3": ">=3.9.12",
-    "modmenu": ">=22.0.0-rc.1"
+    "modmenu": ">=22.0.0-rc.3"
   }
 }

@@ -108,12 +108,8 @@ public final class DistanceModeRuntime {
     public static boolean busy() { return !ready || status == Status.SAVING; }
     public static boolean canCancel() { return pending != null && status != Status.RESTART && !busy(); }
 
-    static boolean canExit(DistanceMode selected) {
-        return switch (status) {
-            case RECONNECT, RESTART -> selected == pending;
-            case SAVED -> selected == configuration;
-            default -> false;
-        };
+    static boolean canExit(DistanceMode selected, boolean fromPauseMenu) {
+        return selected == pending && status == (fromPauseMenu ? Status.RECONNECT : Status.RESTART);
     }
 
     public static Component status() {

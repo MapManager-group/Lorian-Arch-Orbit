@@ -1,4 +1,4 @@
-name: Build 26.4
+name: Build 26.4.1
 
 on:
   push:
@@ -61,7 +61,7 @@ jobs:
       - name: Upload built jars
         uses: actions/upload-artifact@v4
         with:
-          name: lorian-arch-orbit-26.4
+          name: lorian-arch-orbit-26.4.1
           if-no-files-found: error
           retention-days: 14
           path: |

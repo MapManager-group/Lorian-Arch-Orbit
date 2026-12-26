@@ -48,10 +48,10 @@ dependencies {
     implementation "dev.architectury:architectury-fabric:$rootProject.architectury_api_version"
 
     // The configuration UI is implemented in stage 3; resolve its API now without adding server runtime classes.
-    compileOnly "dev.isxander:yet-another-config-lib:$rootProject.yacl_version+$rootProject.minecraft_version-fabric"
+    compileOnly "dev.isxander:yet-another-config-lib:$rootProject.yacl_version-fabric"
     compileOnly "com.terraformersmc:modmenu:$rootProject.mod_menu_version"
     compileOnly "maven.modrinth:bobby:$rootProject.bobby_version"
-    clientDevelopmentRuntime "dev.isxander:yet-another-config-lib:$rootProject.yacl_version+$rootProject.minecraft_version-fabric"
+    clientDevelopmentRuntime "dev.isxander:yet-another-config-lib:$rootProject.yacl_version-fabric"
     clientDevelopmentRuntime "com.terraformersmc:modmenu:$rootProject.mod_menu_version"
 
     common(project(path: ':common')) { transitive = false }
