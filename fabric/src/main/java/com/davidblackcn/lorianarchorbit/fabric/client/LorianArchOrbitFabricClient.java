@@ -4,6 +4,7 @@ import com.davidblackcn.lorianarchorbit.client.ClientConfigRuntime;
 import com.davidblackcn.lorianarchorbit.client.connected.ConnectedTextureModelFixer;
 import com.davidblackcn.lorianarchorbit.client.distance.DistanceModeRuntime;
 import com.davidblackcn.lorianarchorbit.fabric.client.compat.distance.BobbyDistance;
+import com.davidblackcn.lorianarchorbit.fabric.client.compat.radial.RadialInputCompat;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.loader.api.FabricLoader;
@@ -26,5 +27,8 @@ public final class LorianArchOrbitFabricClient implements ClientModInitializer {
         net.fabricmc.fabric.api.resource.v1.ResourceLoader.get(net.minecraft.server.packs.PackType.CLIENT_RESOURCES)
                 .registerReloadListener(net.minecraft.resources.Identifier.fromNamespaceAndPath("lorian_arch_orbit", "local_colors"),
                         com.davidblackcn.lorianarchorbit.client.HueBlocksRuntime.reloadListener());
+        if (loader.isModLoaded("radial")) {
+            RadialInputCompat.initialize();
+        }
     }
 }

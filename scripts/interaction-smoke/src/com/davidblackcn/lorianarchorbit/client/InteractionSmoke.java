@@ -36,6 +36,9 @@ public final class InteractionSmoke implements net.fabricmc.api.ClientModInitial
     }
     private static void test(Minecraft c) throws Exception {
         require(c.player.isCreative(), "creative test world");
+        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("radial")) {
+            RadialInteractionSmoke.test(c);
+        }
         var sessionConstructor = EditorSession.class.getDeclaredConstructor(net.minecraft.client.gui.screens.Screen.class);
         sessionConstructor.setAccessible(true);
         var session = sessionConstructor.newInstance((Object)null);
@@ -72,8 +75,8 @@ public final class InteractionSmoke implements net.fabricmc.api.ClientModInitial
         var v=(PaletteViewport)field.get(s);
         return new MouseButtonEvent(v.guiX(x),v.guiY(y),new MouseButtonInfo(button,0));
     }
-    private static Object call(Class<?> type,Object owner,String name,Class<?>[] params,Object... args) throws Exception {
+    static Object call(Class<?> type,Object owner,String name,Class<?>[] params,Object... args) throws Exception {
         var method=type.getDeclaredMethod(name,params); method.setAccessible(true); return method.invoke(owner,args);
     }
-    private static void require(boolean value,String label) { if (!value) throw new AssertionError(label); System.out.println("INTERACTION_CHECK " + label); }
+    static void require(boolean value,String label) { if (!value) throw new AssertionError(label); System.out.println("INTERACTION_CHECK " + label); }
 }

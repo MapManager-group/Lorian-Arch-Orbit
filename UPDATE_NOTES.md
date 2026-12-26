@@ -3,6 +3,7 @@
 ## v1.3.2 · Minecraft 26.2, 26.3 and 26.4.1
 
 - 🔧 chore(migration) Move the 26.4 builds to Minecraft 26.4.1 on Fabric and NeoForge. Existing wheel groups and settings carry over.
+- ✨ feat(radial) Enable optional Radial 3.3.1 integration on Fabric 26.4.1. Share a shortcut with the wheel and use **Pick Item** with a target independent of its icon.
 - 🐛 fix(options) On Fabric 26.2 and 26.3, fill in missing YOSBR defaults when a launcher creates an empty or language-only options file. Preserve the launcher's language and font settings, resource pack order and subsequent player edits.
 - 🐛 fix(distance) Show **Quit Game** in the title screen selector only when a restart is required. In a world, save and leave or disconnect, then rejoin to use the new mode.
 
