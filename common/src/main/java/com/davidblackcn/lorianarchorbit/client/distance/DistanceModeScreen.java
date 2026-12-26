@@ -101,7 +101,7 @@ public final class DistanceModeScreen extends Screen {
                 && selected != (pending != null ? pending : DistanceModeRuntime.configuredMode());
         cancel.active = DistanceModeRuntime.canCancel();
         cancel.visible = cancel.active;
-        exit.active = DistanceModeRuntime.canExit(selected);
+        exit.active = DistanceModeRuntime.canExit(selected, parent instanceof PauseScreen);
         exit.visible = exit.active;
         int column = cancel.active ? (contentWidth - 8) / 3 : (contentWidth - 4) / 2;
         apply.setWidth(column);
@@ -112,7 +112,7 @@ public final class DistanceModeScreen extends Screen {
     }
 
     private void exitAfterChange() {
-        if (!DistanceModeRuntime.canExit(selected)) return;
+        if (!DistanceModeRuntime.canExit(selected, parent instanceof PauseScreen)) return;
         if (parent instanceof PauseScreen) {
             if (minecraft.level == null) return;
             minecraft.getReportingContext().draftReportHandled(minecraft, this,

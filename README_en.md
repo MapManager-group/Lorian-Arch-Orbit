@@ -9,17 +9,17 @@
 | :---: | :---: |
 | ![New Lorian’s Arch Orbit logo](./docs/image/icon.png) | ![Old Lorian’s Arch Orbit logo](./docs/image/icon-old.png) |
 
-A building-assistance mod for Creative builders, map makers, and modpack teams. It supports Minecraft 26.2, 26.3, and 26.4 on Fabric and NeoForge. Major features can be toggled independently and hot-reloaded.
+A building-assistance mod for Creative builders, map makers, and modpack teams. It supports Minecraft 26.2, 26.3, and 26.4.1 on Fabric and NeoForge. Major features can be toggled independently and hot-reloaded.
 
 ## Installation and versions
 
-All three supported Minecraft versions use Java 25. Choose the v1.3.1 JAR that matches both your Minecraft version and loader. Place it in your game instance’s `mods` folder.
+All three supported Minecraft versions use Java 25. Choose the v1.3.2 JAR that matches both your Minecraft version and loader. Place it in your game instance’s `mods` folder.
 
 | Minecraft | Loaders | Radial integration |
 | --- | --- | --- |
 | 26.2 | Fabric, NeoForge | Fabric only |
 | 26.3 | Fabric, NeoForge | Fabric only |
-| 26.4 | Fabric, NeoForge | Unavailable |
+| 26.4.1 | Fabric, NeoForge | Not enabled |
 
 - **Fabric** requires [Fabric API](https://modrinth.com/mod/fabric-api) and [Architectury API](https://modrinth.com/mod/architectury-api).
 - **NeoForge** requires [Architectury API](https://modrinth.com/mod/architectury-api).
@@ -101,7 +101,9 @@ Install [Bobby](https://modrinth.com/mod/bobby), [Voxy](https://modrinth.com/mod
 - **Bobby full chunks** shows previously visited chunks in full detail beyond the server’s view distance, up to your client’s render distance.
 - **Voxy distant terrain** records chunks you visit and draws distant terrain and buildings with simplified models.
 
-After applying a change in a world, use the button at the bottom to save and quit to the title screen or disconnect from the server. The new mode takes effect when you rejoin. On first use, Arch Orbit switches to normal view distance if both mods are enabled or only some of Voxy’s three switches are on. Minecraft 26.4 currently supports Bobby only.
+After applying a change from the title screen, enter a world as usual. The selector only shows **Quit Game** when a restart is required. In a world, use the bottom button to save and quit to the title screen or disconnect from the server. The new mode takes effect when you rejoin.
+
+On first use, Arch Orbit switches to normal view distance if both mods are enabled or only some of Voxy’s three switches are on. Minecraft 26.4.1 currently supports Bobby only.
 
 ## Documentation
 
