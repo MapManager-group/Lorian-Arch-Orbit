@@ -1,6 +1,6 @@
 # 本地配色资源重载测试
 
-此测试适用于 Minecraft 26.2、26.3、26.4 的 Fabric 和 NeoForge 开发客户端。它会临时启用测试资源包，验证[本地配色](../../docs/HUEBLOCKS.md)是否跟随资源变化。无需进入世界或安装 Radial。
+此测试适用于 Minecraft 26.2、26.3、26.4.1 的 Fabric 和 NeoForge 开发客户端。它会临时启用测试资源包，验证[本地配色](../../docs/HUEBLOCKS.md)是否跟随资源变化。无需进入世界或安装 Radial。
 
 ## 准备与启动
 
