@@ -19,7 +19,7 @@ v1.3.2 支持以下三个 Minecraft 版本，均使用 Java 25。请按游戏版
 | --- | --- | --- |
 | 26.2 | Fabric、NeoForge | 仅 Fabric |
 | 26.3 | Fabric、NeoForge | 仅 Fabric |
-| 26.4.1 | Fabric、NeoForge | 暂未启用 |
+| 26.4.1 | Fabric、NeoForge | 仅 Fabric |
 
 - **Fabric** 需要 [Fabric API](https://modrinth.com/mod/fabric-api) 和 [Architectury API](https://modrinth.com/mod/architectury-api)。
 - **NeoForge** 需要 [Architectury API](https://modrinth.com/mod/architectury-api)。
@@ -43,7 +43,7 @@ v1.3.2 支持以下三个 Minecraft 版本，均使用 Java 25。请按游戏版
 
 一级和二级都可以改用“同类方块”，例如在不同材料的楼梯之间切换。26.4 新增的 25 个方块都已加入三种预设。你还可以自己分组、调整顺序，通过分享码或 JSON 把分组发给其他人。
 
-在 26.2 和 26.3 的 Fabric 版中，如果与 Radial 共用按键，启用色轮后主手非空时由本 Mod 响应，即使手持物品没有匹配分组。空手时按键交给 Radial。想空手打开临时色轮，可以给它单独绑定一个键。
+Fabric 客户端可选装 [Radial](https://modrinth.com/mod/radial)。色轮与 Radial 共用按键时，主手有物品就由已启用的色轮响应，即使物品没有匹配的分组。主手为空时按键交给 Radial。想空手打开临时色轮，可以给它单独绑定一个键。
 
 [色轮使用教程](docs/PALETTE_GUIDE.md)
 

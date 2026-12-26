@@ -6,9 +6,9 @@
 | --- | --- | --- |
 | 26.2 | 需要 Radial 3.1.0+26.2 | 本分支未提供这组交互测试 |
 | 26.3 | 需要 Radial 3.2.2+26.3 | 仅测试色轮编辑器 |
-| 26.4.1 | 不加载 Radial | 仅测试色轮编辑器 |
+| 26.4.1 | 可选装 Radial 3.3.1+26.4.1 | 仅测试色轮编辑器 |
 
-26.2 与 26.3 的 Fabric 测试还会打开 Radial 编辑器，检查共用按键、独立快捷键和物品目标选择。Radial 是这两组测试的前置条件，普通游戏可不安装。
+26.2 和 26.3 的 Fabric 测试需要 Radial。26.4.1 可以单独运行色轮编辑器测试，安装 Radial 后还会检查共用按键、独立快捷键以及目标物品与图标的设置。普通游戏均可不安装 Radial。
 
 ## 准备环境
 
@@ -25,6 +25,6 @@
 .\gradlew.bat -I scripts/interaction-smoke/smoke.init.gradle :neoforge:runClient
 ```
 
-脚本会以 1280 × 720 启动客户端。完成后查看控制台中的 `INTERACTION_SMOKE PASS` 或 `INTERACTION_SMOKE FAIL`。未出现通过标记时，先检查存档名、Radial 版本和第一处异常。若客户端关闭后开发启动器仍未退出，应分别记录交互断言与 Gradle 退出结果。
+脚本会以 1280 × 720 启动客户端。完成后查看控制台中的 `INTERACTION_SMOKE PASS` 或 `INTERACTION_SMOKE FAIL`。在 26.4.1 上测试 Radial 联动时，还应看到 `RADIAL_INTERACTION_SMOKE PASS`。未出现通过标记时，先检查存档名、Radial 版本和第一处异常。若客户端关闭后开发启动器仍未退出，应分别记录交互断言与 Gradle 退出结果。
 
 **退出后移除 `<加载器>/run/mods/lorian-interaction-smoke.jar`**，否则下次启动仍会执行测试。测试类输出到 `integration/interaction/`，不参与普通构建或发行包打包。

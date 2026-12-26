@@ -19,7 +19,7 @@ All three supported Minecraft versions use Java 25. Choose the v1.3.2 JAR that m
 | --- | --- | --- |
 | 26.2 | Fabric, NeoForge | Fabric only |
 | 26.3 | Fabric, NeoForge | Fabric only |
-| 26.4.1 | Fabric, NeoForge | Not enabled |
+| 26.4.1 | Fabric, NeoForge | Fabric only |
 
 - **Fabric** requires [Fabric API](https://modrinth.com/mod/fabric-api) and [Architectury API](https://modrinth.com/mod/architectury-api).
 - **NeoForge** requires [Architectury API](https://modrinth.com/mod/architectury-api).
@@ -43,7 +43,7 @@ In Creative mode, select red concrete on your hotbar. Hold `R` and scroll to swi
 
 Either permanent wheel can use **Block Types** to switch between materials of the same shape, such as stairs. All three presets include the 25 new blocks in 26.4. Create and reorder your own groups, then share them by code or JSON file.
 
-On Fabric for 26.2 and 26.3, the enabled wheel takes priority over Radial on a shared key whenever your main hand holds an item, even if no group matches. With an empty hand, the key opens Radial. Assign a separate key to the temporary wheel to use it empty-handed.
+On Fabric, you can install [Radial](https://modrinth.com/mod/radial) alongside Arch Orbit. If they share a key, the enabled wheel takes priority when your main hand holds an item, even if no group matches. With an empty hand, the key opens Radial. Assign a separate key to the temporary wheel to use it empty-handed.
 
 [Color Wheel Guide](docs/PALETTE_GUIDE_en.md)
 
